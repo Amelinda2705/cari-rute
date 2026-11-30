@@ -1,3 +1,19 @@
+from django.http import JsonResponse
 from django.shortcuts import render
 
-# Create your views here.
+from buildings.models import Building
+
+def buildings_api(request):
+    data = list(
+        Building.objects.values(
+            "id",
+            "code",
+            "name",
+            "lat",
+            "lng"
+        )
+    )
+
+    return JsonResponse(data, safe=False)
+
+

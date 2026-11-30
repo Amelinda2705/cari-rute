@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from buildings.models import Building, BikunStop
+
+admin.site.register(Building)
+admin.site.register(BikunStop)
