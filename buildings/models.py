@@ -18,6 +18,7 @@ class BikunStop(models.Model):
     order = models.IntegerField()
     lat = models.FloatField()
     lng = models.FloatField()
+    node_id = models.BigIntegerField(null=True, blank=True)
 
     def __str__(self):
         return self.name
