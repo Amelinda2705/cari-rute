@@ -9,6 +9,7 @@ def buildings_api(request):
             "id",
             "code",
             "name",
+            "faculty",
             "lat",
             "lng"
         )

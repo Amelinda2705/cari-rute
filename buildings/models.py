@@ -3,7 +3,7 @@ from django.db import models
 class Building(models.Model):
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=100)
-    faculty = models.CharField(max_length=100)
+    faculty = models.CharField(max_length=100, null=True, blank=True)
     lat = models.FloatField()
     lng = models.FloatField()
     node_id = models.BigIntegerField(null=True, blank=True)
