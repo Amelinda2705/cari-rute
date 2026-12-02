@@ -101,3 +101,7 @@ def estimate_bikun_time(trip, speed_kmh=20, waiting_minutes=5):
         "waiting_minutes": waiting_minutes,
         "total_minutes": round(travel_minutes + waiting_minutes, 2), 
     }
+
+def estimate_opang_fare():
+     return 10000
+
