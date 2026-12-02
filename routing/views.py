@@ -1,10 +1,10 @@
 from django.http import JsonResponse
-from django.shortcuts import render
 from django.views.decorators.http import require_GET
-from .services import find_bikun_trip, estimate_bikun_time
+from .services import estimate_route_time, find_best_multimodal_route, find_bikun_trip, estimate_bikun_time, G_WALK, G_DRIVE, route, estimate_opang_fare
+import networkx as nx
+from buildings.models import BikunStop, Building
 
-from buildings.models import BikunStop
-
+@require_GET
 def bikun_stops_api(request):
     stops = BikunStop.objects.all().order_by("line", "order")
 
@@ -69,3 +69,114 @@ def bikun_trip_api(request):
 
     return JsonResponse(data)
         
+@require_GET
+def building_route_api(request):
+    from_code = request.GET.get("from")
+    to_code = request.GET.get("to")
+    mode = request.GET.get("mode", "walking")
+
+
+    if not from_code or not to_code:
+        return JsonResponse(
+            {"error": "from and to are required"},
+            status = 400
+        )
+
+    try: 
+        start = Building.objects.get(code=from_code)
+        end = Building.objects.get(code=to_code)
+    except Building.DoesNotExist:
+        return JsonResponse(
+            {"error": "Building not found"},
+            status=404
+        )
+
+    if mode == "walking":
+        G = G_WALK
+        start_node = start.walk_node_id
+        end_node = end.walk_node_id
+    elif mode in ["motor", "car"]:
+        G = G_DRIVE
+        start_node = start.drive_node_id
+        end_node = end.drive_node_id
+    else:
+        return JsonResponse(
+            {"error": "Invalid transport mode"},
+            status=400
+        )
+
+    try:
+        path, distance = route(G, start_node, end_node)
+        time_min = estimate_route_time(distance, mode)
+
+        if mode == "motor":
+            cost = estimate_opang_fare()
+        else: 
+            cost = 0
+    except ValueError:
+        return JsonResponse(
+            {"error": "Building node not available"},
+            status=400
+        )
+
+    data = {
+        "start": start.name,
+        "destination": end.name,
+        "mode": mode,
+        "dist_m": round(distance, 2),
+        "geometry": [[G.nodes[node]["y"],G.nodes[node]["x"],] for node in path],
+        "time_min": time_min,
+        "cost": cost,
+        "total_nodes": len(path),
+    }
+
+    return JsonResponse(data)
+
+@require_GET
+def multimodal_route_api(request):
+    from_code = request.GET.get("from")
+    to_code = request.GET.get("to")
+
+    if not from_code or not to_code:
+        return JsonResponse(
+            {"error": "from and to are required"},
+            status=400
+        )
+
+    try: 
+        start = Building.objects.get(code=from_code)
+        end = Building.objects.get(code=to_code)
+    except Building.DoesNotExist:
+        return JsonResponse(
+            {"error": "Building not found"},
+            status=404
+        )
+
+    try:
+        result = find_best_multimodal_route(start, end)
+
+        if result is None:
+            return JsonResponse(
+                {"error": "No Bikun route available"},
+                status=404
+            )
+
+        candidate = result["candidate"]
+
+        data = {
+            "start": start.name,
+            "destination": end.name,
+            "mode": "bikun",
+            "line": candidate["start_stop"].line,
+            "start_stop": candidate["start_stop"].name,
+            "end_stop": candidate["end_stop"].name,
+            "estimate": result["estimate"],
+        }
+
+
+        return JsonResponse(data)
+    except nx.NetworkXNoPath:
+        return JsonResponse(
+            {"error": "No walking or Bikun path available"},
+            status=404
+        )

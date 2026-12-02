@@ -6,7 +6,9 @@ class Building(models.Model):
     faculty = models.CharField(max_length=100, null=True, blank=True)
     lat = models.FloatField()
     lng = models.FloatField()
-    node_id = models.BigIntegerField(null=True, blank=True)
+    
+    walk_node_id = models.BigIntegerField(null=True, blank=True)
+    drive_node_id = models.BigIntegerField(null=True, blank=True)
 
     def __str__(self):
         return self.name
