@@ -1,0 +1,1295 @@
+[
+{
+  "model": "buildings.building",
+  "pk": 6,
+  "fields": {
+    "code": "REKTORAT",
+    "name": "Gedung Rektorat Universitas Indonesia",
+    "faculty": "Rektorat",
+    "lat": -6.3669101,
+    "lng": 106.8283421,
+    "walk_node_id": 13507981860,
+    "drive_node_id": 6073487590
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 7,
+  "fields": {
+    "code": "PERPUSPUSAT",
+    "name": "Perpustakaan Pusat Universitas Indonesia (Crystal of Knowledge)",
+    "faculty": "UPT Perpustakaan",
+    "lat": -6.3652214,
+    "lng": 106.8295695,
+    "walk_node_id": 3009790625,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 8,
+  "fields": {
+    "code": "MASJIDUI",
+    "name": "Masjid Ukhuwah Islamiyah Universitas Indonesia",
+    "faculty": "Masjid UI",
+    "lat": -6.3658122,
+    "lng": 106.8310205,
+    "walk_node_id": 3009762931,
+    "drive_node_id": 2976981497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 9,
+  "fields": {
+    "code": "PAU",
+    "name": "Gedung PAU",
+    "faculty": "Rektorat",
+    "lat": -6.366944,
+    "lng": 106.8285122,
+    "walk_node_id": 13507981860,
+    "drive_node_id": 6073487590
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 10,
+  "fields": {
+    "code": "ILRC",
+    "name": "Gedung Integrity Laboratory dan Research Centre",
+    "faculty": "UPT",
+    "lat": -6.3656708,
+    "lng": 106.8272172,
+    "walk_node_id": 3003942347,
+    "drive_node_id": 6073487590
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 11,
+  "fields": {
+    "code": "ASRAMA",
+    "name": "Asrama Mahasiswa UI",
+    "faculty": "Kemahasiswaan",
+    "lat": -6.3482661,
+    "lng": 106.8296569,
+    "walk_node_id": 1641112649,
+    "drive_node_id": 6887683066
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 12,
+  "fields": {
+    "code": "FIB",
+    "name": "Fakultas Ilmu Pengetahuan Budaya",
+    "faculty": "FIB",
+    "lat": -6.3630833,
+    "lng": 106.8281562,
+    "walk_node_id": 5455523565,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 13,
+  "fields": {
+    "code": "FIB_I",
+    "name": "Gedung I Fakultas Ilmu Pengetahuan Budaya",
+    "faculty": "FIB",
+    "lat": -6.3635327,
+    "lng": 106.8282561,
+    "walk_node_id": 5455523565,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 14,
+  "fields": {
+    "code": "FIB_IV",
+    "name": "Gedung IV Fakultas Ilmu Pengetahuan Budaya",
+    "faculty": "FIB",
+    "lat": -6.3627163,
+    "lng": 106.8276862,
+    "walk_node_id": 6330004912,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 15,
+  "fields": {
+    "code": "FIB_VIII",
+    "name": "Gedung VIII Fakultas Ilmu Pengetahuan Budaya",
+    "faculty": "FIB",
+    "lat": -6.3643361,
+    "lng": 106.8271963,
+    "walk_node_id": 5455523562,
+    "drive_node_id": 90652460
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 16,
+  "fields": {
+    "code": "FIB_IX",
+    "name": "Gedung IX Fakultas Ilmu Pengetahuan Budaya (Auditorium)",
+    "faculty": "FIB",
+    "lat": -6.3639302,
+    "lng": 106.8278816,
+    "walk_node_id": 13507912709,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 17,
+  "fields": {
+    "code": "FIB_X",
+    "name": "Gedung X Fakultas Ilmu Pengetahuan Budaya",
+    "faculty": "FIB",
+    "lat": -6.3623341,
+    "lng": 106.8277982,
+    "walk_node_id": 6330004912,
+    "drive_node_id": 90647438
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 18,
+  "fields": {
+    "code": "FIB_PPKB",
+    "name": "Pusat Penelitian Kemasyarakatan dan Budaya FIB",
+    "faculty": "FIB",
+    "lat": -6.364208,
+    "lng": 106.8272099,
+    "walk_node_id": 3004096821,
+    "drive_node_id": 90652460
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 19,
+  "fields": {
+    "code": "FIA",
+    "name": "Fakultas Ilmu Administrasi",
+    "faculty": "FIA",
+    "lat": -6.3630882,
+    "lng": 106.8287313,
+    "walk_node_id": 7132601011,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 20,
+  "fields": {
+    "code": "FIA_M",
+    "name": "Gedung M Prajudi Atmosudirjo Fakultas Ilmu Administrasi",
+    "faculty": "FIA",
+    "lat": -6.3630755,
+    "lng": 106.828738,
+    "walk_node_id": 7132601011,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 21,
+  "fields": {
+    "code": "FISIP",
+    "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
+    "faculty": "FISIP",
+    "lat": -6.361847,
+    "lng": 106.829752,
+    "walk_node_id": 7132599263,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 22,
+  "fields": {
+    "code": "FISIP_B",
+    "name": "Gedung B Tapi Omas Ihromi FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3622489,
+    "lng": 106.8298916,
+    "walk_node_id": 7132599282,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 23,
+  "fields": {
+    "code": "FISIP_C",
+    "name": "Gedung C Mochtar Riady FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3625528,
+    "lng": 106.8299425,
+    "walk_node_id": 9871675333,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 24,
+  "fields": {
+    "code": "FISIP_E",
+    "name": "Gedung E FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3623635,
+    "lng": 106.8291882,
+    "walk_node_id": 7132599280,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 25,
+  "fields": {
+    "code": "FISIP_F",
+    "name": "Gedung F FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3620916,
+    "lng": 106.8293498,
+    "walk_node_id": 7132599268,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 26,
+  "fields": {
+    "code": "FISIP_AUDF",
+    "name": "Auditorium Juwono Sudarsono Gedung F FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3621123,
+    "lng": 106.8292953,
+    "walk_node_id": 7168566461,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 27,
+  "fields": {
+    "code": "FISIP_G",
+    "name": "Gedung G FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3628354,
+    "lng": 106.8298996,
+    "walk_node_id": 9871675333,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 28,
+  "fields": {
+    "code": "FISIP_H",
+    "name": "Gedung H FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3626751,
+    "lng": 106.8289635,
+    "walk_node_id": 14276184095,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 29,
+  "fields": {
+    "code": "FISIP_KOM",
+    "name": "Gedung Departemen Ilmu Komunikasi FISIP",
+    "faculty": "FISIP",
+    "lat": -6.3630886,
+    "lng": 106.8291003,
+    "walk_node_id": 7132600993,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 30,
+  "fields": {
+    "code": "FPSI",
+    "name": "Fakultas Psikologi",
+    "faculty": "FPsi",
+    "lat": -6.3627189,
+    "lng": 106.8304839,
+    "walk_node_id": 7132599230,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 31,
+  "fields": {
+    "code": "FPSI_B",
+    "name": "Gedung B Fakultas Psikologi",
+    "faculty": "FPsi",
+    "lat": -6.3632258,
+    "lng": 106.830883,
+    "walk_node_id": 14276184907,
+    "drive_node_id": 90652777
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 32,
+  "fields": {
+    "code": "FH",
+    "name": "Fakultas Hukum",
+    "faculty": "FH",
+    "lat": -6.3646306,
+    "lng": 106.8317413,
+    "walk_node_id": 11730595075,
+    "drive_node_id": 90643274
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 33,
+  "fields": {
+    "code": "FH_C",
+    "name": "Gedung C Fakultas Hukum",
+    "faculty": "FH",
+    "lat": -6.3642915,
+    "lng": 106.8313922,
+    "walk_node_id": 11730595075,
+    "drive_node_id": 90652777
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 34,
+  "fields": {
+    "code": "FH_D",
+    "name": "Gedung D Fakultas Hukum",
+    "faculty": "FH",
+    "lat": -6.3648654,
+    "lng": 106.8314055,
+    "walk_node_id": 11730595075,
+    "drive_node_id": 90643274
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 35,
+  "fields": {
+    "code": "FEB",
+    "name": "Fakultas Ekonomi dan Bisnis",
+    "faculty": "FEB",
+    "lat": -6.3599089,
+    "lng": 106.8260592,
+    "walk_node_id": 1447617078,
+    "drive_node_id": 2995446258
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 36,
+  "fields": {
+    "code": "FEB_A",
+    "name": "Gedung A Fakultas Ekonomi dan Bisnis",
+    "faculty": "FEB",
+    "lat": -6.359951,
+    "lng": 106.8265962,
+    "walk_node_id": 5455523551,
+    "drive_node_id": 2995446258
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 37,
+  "fields": {
+    "code": "FEB_B",
+    "name": "Gedung B Fakultas Ekonomi dan Bisnis",
+    "faculty": "FEB",
+    "lat": -6.3617417,
+    "lng": 106.8258607,
+    "walk_node_id": 6073642495,
+    "drive_node_id": 13807620915
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 38,
+  "fields": {
+    "code": "FEB_DEKANAT",
+    "name": "Gedung Dekanat Fakultas Ekonomi dan Bisnis",
+    "faculty": "FEB",
+    "lat": -6.3604331,
+    "lng": 106.8256195,
+    "walk_node_id": 6073585918,
+    "drive_node_id": 13807620915
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 39,
+  "fields": {
+    "code": "FASILKOM_BARU",
+    "name": "Gedung Baru Fakultas Ilmu Komputer",
+    "faculty": "Fasilkom",
+    "lat": -6.3703237,
+    "lng": 106.8270541,
+    "walk_node_id": 8434763212,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 40,
+  "fields": {
+    "code": "FASILKOM_LAMA",
+    "name": "Gedung Lama Fakultas Ilmu Komputer",
+    "faculty": "Fasilkom",
+    "lat": -6.364482,
+    "lng": 106.8287329,
+    "walk_node_id": 3004096261,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 41,
+  "fields": {
+    "code": "FASILKOM_A",
+    "name": "Gedung A Fakultas Ilmu Komputer",
+    "faculty": "Fasilkom",
+    "lat": -6.3645891,
+    "lng": 106.8291024,
+    "walk_node_id": 5460939833,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 42,
+  "fields": {
+    "code": "FASILKOM_C",
+    "name": "Gedung C Fakultas Ilmu Komputer (Gedung Lama)",
+    "faculty": "Fasilkom",
+    "lat": -6.3641852,
+    "lng": 106.8287794,
+    "walk_node_id": 8303266691,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 43,
+  "fields": {
+    "code": "FT",
+    "name": "Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3622175,
+    "lng": 106.8245872,
+    "walk_node_id": 1447617104,
+    "drive_node_id": 1641017542
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 44,
+  "fields": {
+    "code": "FT_DEKANAT",
+    "name": "Gedung Dekanat Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.361714,
+    "lng": 106.8240343,
+    "walk_node_id": 6993988716,
+    "drive_node_id": 1641017542
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 45,
+  "fields": {
+    "code": "FT_S",
+    "name": "Gedung S Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.361514,
+    "lng": 106.8246733,
+    "walk_node_id": 1447617104,
+    "drive_node_id": 1641017634
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 46,
+  "fields": {
+    "code": "FT_IDE",
+    "name": "Gedung IDE (Interdisciplinary Engineering) Engineering Park Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3636454,
+    "lng": 106.8223851,
+    "walk_node_id": 1641017712,
+    "drive_node_id": 1641017712
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 47,
+  "fields": {
+    "code": "FT_MET",
+    "name": "Departemen Teknik Metalurgi dan Material Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.363573,
+    "lng": 106.8239663,
+    "walk_node_id": 8499877279,
+    "drive_node_id": 1641017712
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 48,
+  "fields": {
+    "code": "FT_ARS",
+    "name": "Departemen Arsitektur Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3625745,
+    "lng": 106.8246315,
+    "walk_node_id": 8499877274,
+    "drive_node_id": 1641017542
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 49,
+  "fields": {
+    "code": "FT_ELK",
+    "name": "Departemen Teknik Elektro Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3619112,
+    "lng": 106.8237251,
+    "walk_node_id": 6993988716,
+    "drive_node_id": 1641017542
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 50,
+  "fields": {
+    "code": "FT_MES",
+    "name": "Departemen Teknik Mesin Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3625644,
+    "lng": 106.8237554,
+    "walk_node_id": 11330369865,
+    "drive_node_id": 91256323
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 51,
+  "fields": {
+    "code": "FT_SIP",
+    "name": "Departemen Teknik Sipil dan Lingkungan Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3618784,
+    "lng": 106.8244736,
+    "walk_node_id": 1447617104,
+    "drive_node_id": 1641017634
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 52,
+  "fields": {
+    "code": "FT_IND",
+    "name": "Departemen Teknik Industri Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.363534,
+    "lng": 106.8233284,
+    "walk_node_id": 11330369865,
+    "drive_node_id": 1641017712
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 53,
+  "fields": {
+    "code": "FT_KIM",
+    "name": "Departemen Teknik Kimia Fakultas Teknik",
+    "faculty": "FT",
+    "lat": -6.3635369,
+    "lng": 106.8239458,
+    "walk_node_id": 8499877279,
+    "drive_node_id": 1641017712
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 54,
+  "fields": {
+    "code": "FMIPA",
+    "name": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "faculty": "FMIPA",
+    "lat": -6.3687407,
+    "lng": 106.8270991,
+    "walk_node_id": 8505547835,
+    "drive_node_id": 2976917501
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 55,
+  "fields": {
+    "code": "FMIPA_C",
+    "name": "Gedung C Fakultas MIPA (Gedung BSI)",
+    "faculty": "FMIPA",
+    "lat": -6.3697263,
+    "lng": 106.826563,
+    "walk_node_id": 2997121977,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 56,
+  "fields": {
+    "code": "FMIPA_LRM",
+    "name": "Gedung Laboratorium Riset Multidisiplin FMIPA",
+    "faculty": "FMIPA",
+    "lat": -6.3675854,
+    "lng": 106.8261147,
+    "walk_node_id": 8505538427,
+    "drive_node_id": 2973974051
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 57,
+  "fields": {
+    "code": "FMIPA_KIM",
+    "name": "Departemen Kimia FMIPA",
+    "faculty": "FMIPA",
+    "lat": -6.3698973,
+    "lng": 106.8270284,
+    "walk_node_id": 2999039378,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 58,
+  "fields": {
+    "code": "FMIPA_FIS",
+    "name": "Gedung F Departemen Fisika FMIPA",
+    "faculty": "FMIPA",
+    "lat": -6.3695144,
+    "lng": 106.8270579,
+    "walk_node_id": 3003950273,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 59,
+  "fields": {
+    "code": "FMIPA_MAT",
+    "name": "Departemen Matematika FMIPA",
+    "faculty": "FMIPA",
+    "lat": -6.3690813,
+    "lng": 106.8262468,
+    "walk_node_id": 2999039337,
+    "drive_node_id": 2976917501
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 60,
+  "fields": {
+    "code": "FKM",
+    "name": "Fakultas Kesehatan Masyarakat",
+    "faculty": "FKM",
+    "lat": -6.3707454,
+    "lng": 106.8288423,
+    "walk_node_id": 9055205965,
+    "drive_node_id": 2976976967
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 61,
+  "fields": {
+    "code": "FIK",
+    "name": "Fakultas Ilmu Keperawatan",
+    "faculty": "FIK",
+    "lat": -6.3706743,
+    "lng": 106.827902,
+    "walk_node_id": 13510040890,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 62,
+  "fields": {
+    "code": "FF",
+    "name": "Fakultas Farmasi",
+    "faculty": "FF",
+    "lat": -6.3683097,
+    "lng": 106.8260334,
+    "walk_node_id": 2999032600,
+    "drive_node_id": 2976864345
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 63,
+  "fields": {
+    "code": "RIK_B",
+    "name": "Gedung B Rumpun Ilmu Kesehatan",
+    "faculty": "RIK",
+    "lat": -6.37052,
+    "lng": 106.8300556,
+    "walk_node_id": 8303230534,
+    "drive_node_id": 2976976967
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 64,
+  "fields": {
+    "code": "RIK_C",
+    "name": "Gedung C Rumpun Ilmu Kesehatan (Integrated Student Centre)",
+    "faculty": "RIK",
+    "lat": -6.3701475,
+    "lng": 106.830201,
+    "walk_node_id": 6330148677,
+    "drive_node_id": 2976976967
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 65,
+  "fields": {
+    "code": "RIK_D",
+    "name": "Gedung D Rumpun Ilmu Kesehatan",
+    "faculty": "RIK",
+    "lat": -6.3700142,
+    "lng": 106.8295423,
+    "walk_node_id": 8303230533,
+    "drive_node_id": 2976976967
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 66,
+  "fields": {
+    "code": "RIK_E",
+    "name": "Gedung E Rumpun Ilmu Kesehatan",
+    "faculty": "RIK",
+    "lat": -6.3695637,
+    "lng": 106.8302091,
+    "walk_node_id": 6444560823,
+    "drive_node_id": 2976976967
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 67,
+  "fields": {
+    "code": "VOKASI_B",
+    "name": "Gedung B Sekolah Vokasi",
+    "faculty": "Vokasi",
+    "lat": -6.3687807,
+    "lng": 106.8214383,
+    "walk_node_id": 5455523603,
+    "drive_node_id": 9992185789
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 68,
+  "fields": {
+    "code": "VOKASI_ADM",
+    "name": "Pusat Administrasi Vokasi",
+    "faculty": "Vokasi",
+    "lat": -6.3695562,
+    "lng": 106.8204333,
+    "walk_node_id": 12750197123,
+    "drive_node_id": 1648840911
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 69,
+  "fields": {
+    "code": "KANTIN_FASILKOM",
+    "name": "Kantin Fakultas Ilmu Komputer",
+    "faculty": "Fasilkom",
+    "lat": -6.3644065,
+    "lng": 106.8285909,
+    "walk_node_id": 678342639,
+    "drive_node_id": 90650497
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 70,
+  "fields": {
+    "code": "KANTIN_FMIPA",
+    "name": "Kantin Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "faculty": "FMIPA",
+    "lat": -6.3696887,
+    "lng": 106.8272577,
+    "walk_node_id": 2999039371,
+    "drive_node_id": 90643296
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 71,
+  "fields": {
+    "code": "KANTIN_FT",
+    "name": "Kantin Teknik Fakultas Teknik (Kantek)",
+    "faculty": "FT",
+    "lat": -6.3632042,
+    "lng": 106.8249761,
+    "walk_node_id": 8499877274,
+    "drive_node_id": 1641017542
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 72,
+  "fields": {
+    "code": "KANTIN_FISIP",
+    "name": "Kantin Takor Balsem Fakultas Ilmu Sosial dan Ilmu Politik",
+    "faculty": "FISIP",
+    "lat": -6.3632041,
+    "lng": 106.8298319,
+    "walk_node_id": 1641112548,
+    "drive_node_id": 1641017652
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 73,
+  "fields": {
+    "code": "KANTIN_FEB",
+    "name": "Kantin Fakultas Ekonomi dan Bisnis",
+    "faculty": "FEB",
+    "lat": -6.3617027,
+    "lng": 106.8265389,
+    "walk_node_id": 6073642486,
+    "drive_node_id": 13807620915
+  }
+},
+{
+  "model": "buildings.building",
+  "pk": 74,
+  "fields": {
+    "code": "KANTIN_FH",
+    "name": "Kantin Fakultas Hukum",
+    "faculty": "FH",
+    "lat": -6.3639775,
+    "lng": 106.831205,
+    "walk_node_id": 5647120687,
+    "drive_node_id": 90652777
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 7,
+  "fields": {
+    "name": "Stasiun Universitas Indonesia",
+    "line": "Biru",
+    "order": 1,
+    "lat": -6.361072900888018,
+    "lng": 106.83170076459645,
+    "node_id": 4969602286
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 8,
+  "fields": {
+    "name": "Fakultas Psikologi",
+    "line": "Biru",
+    "order": 2,
+    "lat": -6.362909895214073,
+    "lng": 106.8312082439661,
+    "node_id": 10880072659
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 9,
+  "fields": {
+    "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
+    "line": "Biru",
+    "order": 3,
+    "lat": -6.361824959761697,
+    "lng": 106.83015614748001,
+    "node_id": 13510232671
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 10,
+  "fields": {
+    "name": "Fakultas Ilmu Pengetahuan Budaya",
+    "line": "Biru",
+    "order": 4,
+    "lat": -6.361169199139303,
+    "lng": 106.82948291301727,
+    "node_id": 11254796185
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 11,
+  "fields": {
+    "name": "Fakultas Ekonomi dan Bisnis",
+    "line": "Biru",
+    "order": 5,
+    "lat": -6.359607099327002,
+    "lng": 106.82573050260542,
+    "node_id": 8361118421
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 12,
+  "fields": {
+    "name": "Fakultas Teknik",
+    "line": "Biru",
+    "order": 6,
+    "lat": -6.361262498465908,
+    "lng": 106.82330310344696,
+    "node_id": 90647429
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 13,
+  "fields": {
+    "name": "Vokasi",
+    "line": "Biru",
+    "order": 7,
+    "lat": -6.365964096165133,
+    "lng": 106.82177893817425,
+    "node_id": 13507912743
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 14,
+  "fields": {
+    "name": "Pusgiwa",
+    "line": "Biru",
+    "order": 8,
+    "lat": -6.366829771900677,
+    "lng": 106.82409569621086,
+    "node_id": 678342792
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 15,
+  "fields": {
+    "name": "Fakultas Farmasi",
+    "line": "Biru",
+    "order": 9,
+    "lat": -6.36813,
+    "lng": 106.82731,
+    "node_id": 9055205961
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 16,
+  "fields": {
+    "name": "Balai Sidang",
+    "line": "Biru",
+    "order": 10,
+    "lat": -6.36907,
+    "lng": 106.82868,
+    "node_id": 90651045
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 17,
+  "fields": {
+    "name": "Balairung",
+    "line": "Biru",
+    "order": 11,
+    "lat": -6.36913,
+    "lng": 106.82963,
+    "node_id": 5455795096
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 18,
+  "fields": {
+    "name": "Stasiun Pondok Cina",
+    "line": "Biru",
+    "order": 12,
+    "lat": -6.3681339472932335,
+    "lng": 106.83161795139313,
+    "node_id": 3757342568
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 19,
+  "fields": {
+    "name": "Masjid UI",
+    "line": "Biru",
+    "order": 13,
+    "lat": -6.3655942342627565,
+    "lng": 106.83204710483551,
+    "node_id": 3009762909
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 20,
+  "fields": {
+    "name": "Fakultas Hukum",
+    "line": "Biru",
+    "order": 14,
+    "lat": -6.364821188705773,
+    "lng": 106.83203101158142,
+    "node_id": 2977061969
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 21,
+  "fields": {
+    "name": "Menwa",
+    "line": "Biru",
+    "order": 15,
+    "lat": -6.353451953365802,
+    "lng": 106.83164477348328,
+    "node_id": 11733087532
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 22,
+  "fields": {
+    "name": "Asrama Mahasiswa UI",
+    "line": "Biru",
+    "order": 16,
+    "lat": -6.348371370044594,
+    "lng": 106.82976588606834,
+    "node_id": 1641112649
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 23,
+  "fields": {
+    "name": "Stasiun Universitas Indonesia",
+    "line": "Merah",
+    "order": 1,
+    "lat": -6.361052900888018,
+    "lng": 106.83170076459645,
+    "node_id": 4969602286
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 24,
+  "fields": {
+    "name": "Fakultas Hukum",
+    "line": "Merah",
+    "order": 2,
+    "lat": -6.364901492199248,
+    "lng": 106.83221206068993,
+    "node_id": 2977100187
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 25,
+  "fields": {
+    "name": "Stasiun Pondok Cina",
+    "line": "Merah",
+    "order": 3,
+    "lat": -6.368212251024606,
+    "lng": 106.83178257197142,
+    "node_id": 3757342569
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 26,
+  "fields": {
+    "name": "Rumpun Ilmu Kesehatan",
+    "line": "Merah",
+    "order": 4,
+    "lat": -6.36987795182555,
+    "lng": 106.8310546875,
+    "node_id": 2976917513
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 27,
+  "fields": {
+    "name": "Fakultas Kesehatan Masyarakat",
+    "line": "Merah",
+    "order": 5,
+    "lat": -6.371677262480034,
+    "lng": 106.8293622136116,
+    "node_id": 90651042
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 28,
+  "fields": {
+    "name": "Rumah Sakit UI",
+    "line": "Merah",
+    "order": 6,
+    "lat": -6.37285,
+    "lng": 106.82869,
+    "node_id": 11540594439
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 29,
+  "fields": {
+    "name": "Fakultas Ilmu Keperawatan",
+    "line": "Merah",
+    "order": 7,
+    "lat": -6.371008186217929,
+    "lng": 106.8268945813179,
+    "node_id": 2976917547
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 30,
+  "fields": {
+    "name": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "line": "Merah",
+    "order": 8,
+    "lat": -6.369828304090281,
+    "lng": 106.8257811293006,
+    "node_id": 2976864370
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 31,
+  "fields": {
+    "name": "Sarana Olahraga",
+    "line": "Merah",
+    "order": 9,
+    "lat": -6.366915739619239,
+    "lng": 106.82448193430899,
+    "node_id": 13507912767
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 32,
+  "fields": {
+    "name": "Vokasi",
+    "line": "Merah",
+    "order": 10,
+    "lat": -6.366036735678631,
+    "lng": 106.8216535449028,
+    "node_id": 2976857410
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 33,
+  "fields": {
+    "name": "Fakultas Teknik",
+    "line": "Merah",
+    "order": 11,
+    "lat": -6.361043911445512,
+    "lng": 106.82325214147568,
+    "node_id": 8343067144
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 34,
+  "fields": {
+    "name": "Fakultas Ekonomi dan Bisnis",
+    "line": "Merah",
+    "order": 12,
+    "lat": -6.35946048561971,
+    "lng": 106.82582974433899,
+    "node_id": 8361118420
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 35,
+  "fields": {
+    "name": "Fakultas Ilmu Pengetahuan Budaya",
+    "line": "Merah",
+    "order": 13,
+    "lat": -6.361254501381427,
+    "lng": 106.82978868484497,
+    "node_id": 7132601022
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 36,
+  "fields": {
+    "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
+    "line": "Merah",
+    "order": 14,
+    "lat": -6.361574,
+    "lng": 106.830172,
+    "node_id": 7132599257
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 37,
+  "fields": {
+    "name": "Fakultas Psikologi",
+    "line": "Merah",
+    "order": 15,
+    "lat": -6.36255935735158,
+    "lng": 106.83111906051636,
+    "node_id": 6791953797
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 38,
+  "fields": {
+    "name": "Menwa",
+    "line": "Merah",
+    "order": 16,
+    "lat": -6.353431953365802,
+    "lng": 106.83164477348328,
+    "node_id": 11733087532
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 39,
+  "fields": {
+    "name": "Asrama Mahasiswa UI",
+    "line": "Merah",
+    "order": 17,
+    "lat": -6.348351370044594,
+    "lng": 106.82976588606834,
+    "node_id": 1641112649
+  }
+}
+]
