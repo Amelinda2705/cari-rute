@@ -20,6 +20,78 @@ def route(G, from_node, to_node):
 
     return path, distance
 
+
+def path_to_latlngs(G, path):
+    """Convert graph path into coordinates following real road geometry."""
+    if len(path) == 1:
+        node = G.nodes[path[0]]
+        return [[node["y"], node["x"]]]
+
+    coords = []
+
+    for u, v in zip(path, path[1:]):
+        edge_data = G.get_edge_data(u, v)
+
+        # Pilih edge dengan length terkecil jika ada parallel edges.
+        edge = min(
+            edge_data.values(),
+            key=lambda data: data.get("length", float("inf"))
+        )
+
+        u_point = [G.nodes[u]["y"], G.nodes[u]["x"]]
+        v_point = [G.nodes[v]["y"], G.nodes[v]["x"]]
+
+        geometry = edge.get("geometry")
+
+        if geometry is not None:
+            points = [[lat, lng] for lng, lat in geometry.coords]
+
+            # Pastikan urutan koordinat mengikuti arah u -> v.
+            distance_first = (
+                (points[0][0] - u_point[0]) ** 2
+                + (points[0][1] - u_point[1]) ** 2
+            )
+            distance_last = (
+                (points[-1][0] - u_point[0]) ** 2
+                + (points[-1][1] - u_point[1]) ** 2
+            )
+
+            if distance_last < distance_first:
+                points.reverse()
+        else:
+            points = []
+
+        # Pastikan geometry dimulai dan berakhir di node yang benar.
+        points = [u_point] + points + [v_point]
+
+        # Hilangkan koordinat berurutan yang duplikat.
+        for point in points:
+            if not coords or point != coords[-1]:
+                coords.append(point)
+
+    return coords
+def get_bikun_geometry(trip):
+    stops = list(trip)
+
+    return [
+        [stop.lat, stop.lng]
+        for stop in stops
+    ]
+
+
+def calculate_multimodal_geometry(candidate):
+    return {
+        "start_walk_geometry": path_to_latlngs(
+            G_WALK, candidate["start_walk_path"]
+        ),
+        "bikun_geometry": get_bikun_geometry(
+            candidate["trip"]
+        ),
+        "end_walk_geometry": path_to_latlngs(
+            G_WALK, list(reversed(candidate["end_walk_path"]))
+        ),
+    }
+
 def estimate_route_time(distance_m, mode):
      speeds = {
           "walking": 4,
@@ -33,32 +105,32 @@ def estimate_route_time(distance_m, mode):
 
      return round(time_minutes, 2)
 
-def get_nearest_bikun_stops(lat, lng, limit=3):
-    stops = BikunStop.objects.all()
+def get_nearest_bikun_stops_by_route(building, limit=None):
+    results = []
 
-    def calculate_distance(stop):
-        lat1 = radians(lat)
-        lon1 = radians(lng)
-        lat2 = radians(stop.lat)
-        lon2 = radians(stop.lng)
+    for stop in BikunStop.objects.all():
+        try:
+            path, distance = route(
+                G_WALK,
+                building.walk_node_id,
+                stop.node_id
+            )
 
-        dlat = lat2 - lat1
-        dlon = lon2 - lon1
+            results.append({
+                "stop": stop,
+                "path": path,
+                "distance": distance
+            })
 
-        a = (
-            sin(dlat/2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon/2) ** 2
-        )
+        except (ValueError, nx.NetworkXNoPath):
+            continue
 
-        c = 2 * atan2(sqrt(a), sqrt(1 - a))
+    results.sort(key=lambda item: item["distance"])
 
-        return 6371000 * c
+    if limit is not None:
+        return results[:limit]
 
-    nearest = sorted(
-        stops,
-        key=calculate_distance
-    )
-
-    return nearest[:limit]
+    return results
 
 def get_bikun_route(line):
     return BikunStop.objects.filter(
@@ -157,14 +229,9 @@ def get_nearest_bikun_stops_by_route(building, limit=3):
 
      return results[:limit]
 
-def find_bikun_candidates(start_building, end_building, limit=3):
-    start_stops = get_nearest_bikun_stops_by_route(
-        start_building, limit
-    )
-
-    end_stops = get_nearest_bikun_stops_by_route(
-        end_building, limit
-    )
+def find_bikun_candidates(start_building, end_building):
+    start_stops = get_nearest_bikun_stops_by_route(start_building)
+    end_stops = get_nearest_bikun_stops_by_route(end_building)
 
     candidates = []
 
@@ -179,8 +246,13 @@ def find_bikun_candidates(start_building, end_building, limit=3):
                 candidates.append({
                     "start_stop": start["stop"],
                     "end_stop": end["stop"],
+                    "start_walk_path": start["path"],
+                    "end_walk_path": end["path"],
                     "start_walk_distance": start["distance"],
                     "end_walk_distance": end["distance"],
+                    "walk_distance": (
+                        start["distance"] + end["distance"]
+                    ),
                     "trip": trip,
                 })
 
@@ -221,29 +293,47 @@ def calculate_multimodal_time(candidate):
         "end_walk_minutes": end_walk_time,
         "total_minutes": round(total_time, 2),
         "bikun_distance_m": bikun_time["distance_m"],
+        "walk_distance_m": round(candidate["walk_distance"], 2),
     }
 
 def find_best_multimodal_route(start_building, end_building):
-     candidates = find_bikun_candidates(
-          start_building, end_building
-     )
+    candidates = find_bikun_candidates(
+        start_building,
+        end_building
+    )
 
-     if not candidates:
-          return None
+    if not candidates:
+        return None
 
-     best_candidate = None
-     best_estimate = None
+    # Prioritas pertama: jarak jalan kaki paling pendek
+    min_walk_distance = min(
+        candidate["walk_distance"]
+        for candidate in candidates
+    )
 
-     for candidate in candidates:
-          estimate = calculate_multimodal_time(candidate)
+    # Alternatif dengan selisih maksimal 100 meter
+    # masih dianggap hampir sama
+    shortlisted = [
+        candidate
+        for candidate in candidates
+        if candidate["walk_distance"] <= min_walk_distance + 100
+    ]
 
-          if (
-               best_estimate is None or estimate["total_minutes"] < best_estimate["total_minutes"]
-          ):
-               best_candidate = candidate
-               best_estimate = estimate
+    best_candidate = None
+    best_estimate = None
 
-     return {
-          "candidate": best_candidate,
-          "estimate": best_estimate
-     }
+    # Prioritas kedua: total waktu paling singkat
+    for candidate in shortlisted:
+        estimate = calculate_multimodal_time(candidate)
+
+        if (
+            best_estimate is None
+            or estimate["total_minutes"] < best_estimate["total_minutes"]
+        ):
+            best_candidate = candidate
+            best_estimate = estimate
+
+    return {
+        "candidate": best_candidate,
+        "estimate": best_estimate
+    }

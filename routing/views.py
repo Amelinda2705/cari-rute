@@ -1,6 +1,6 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
-from .services import estimate_route_time, find_best_multimodal_route, find_bikun_trip, estimate_bikun_time, G_WALK, G_DRIVE, route, estimate_opang_fare
+from .services import calculate_multimodal_geometry, estimate_route_time, find_best_multimodal_route, find_bikun_trip, estimate_bikun_time, G_WALK, G_DRIVE, path_to_latlngs, route, estimate_opang_fare
 import networkx as nx
 from buildings.models import BikunStop, Building
 
@@ -124,7 +124,7 @@ def building_route_api(request):
         "destination": end.name,
         "mode": mode,
         "dist_m": round(distance, 2),
-        "geometry": [[G.nodes[node]["y"],G.nodes[node]["x"],] for node in path],
+        "geometry": path_to_latlngs(G, path),
         "time_min": time_min,
         "cost": cost,
         "total_nodes": len(path),
@@ -162,6 +162,7 @@ def multimodal_route_api(request):
             )
 
         candidate = result["candidate"]
+        geometry = calculate_multimodal_geometry(candidate)
 
         data = {
             "start": start.name,
@@ -171,6 +172,7 @@ def multimodal_route_api(request):
             "start_stop": candidate["start_stop"].name,
             "end_stop": candidate["end_stop"].name,
             "estimate": result["estimate"],
+            **geometry,
         }
 
 

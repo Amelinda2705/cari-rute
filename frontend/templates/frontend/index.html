@@ -1,0 +1,82 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Rute — Navigasi Kampus UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: '#D95A30', forest: '#1F4D3A', mist: '#EEF3E8' } } } };
+</script>
+</head>
+<body class="h-screen flex flex-col font-sans text-forest bg-white">
+
+<header class="h-16 shrink-0 flex items-center gap-8 border-b border-gray-200 px-5">
+  <a href="/" class="flex items-center gap-2">
+    <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    </span>
+    <span class="text-2xl font-bold tracking-tight">cari rute</span>
+  </a>
+  <span class="border-b-2 border-brand pb-1 pt-2 text-sm font-medium text-brand">Jelajahi</span>
+  <span class="ml-auto hidden text-sm text-gray-500 sm:block">Universitas Indonesia, Depok</span>
+</header>
+
+<main class="flex min-h-0 flex-1 flex-col md:flex-row">
+  <aside class="order-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-gray-200 p-5 md:order-1 md:w-[390px] md:flex-none md:border-r">
+    <div>
+      <h1 class="text-2xl font-semibold">Mau ke mana hari ini?</h1>
+      <p class="text-sm text-gray-500">Temukan jalanmu di sekitar kampus UI.</p>
+    </div>
+
+    <div id="modes" class="grid grid-cols-4 gap-1 rounded-xl bg-gray-100 p-1 text-sm">
+      <button data-mode="walking" class="mode rounded-lg px-1 py-2">Jalan kaki</button>
+      <button data-mode="motor" class="mode rounded-lg px-1 py-2">Motor</button>
+      <button data-mode="car" class="mode rounded-lg px-1 py-2">Mobil</button>
+      <button data-mode="bikun" class="mode rounded-lg px-1 py-2">Bikun</button>
+    </div>
+
+    <div id="bikunSub" class="hidden grid-cols-2 gap-1 text-sm">
+      <button data-sub="trip" class="sub rounded-lg border px-2 py-1.5">Halte ke halte</button>
+      <button data-sub="multi" class="sub rounded-lg border px-2 py-1.5">Jalan + Bikun</button>
+    </div>
+
+    <div class="rounded-xl border border-gray-200 p-3">
+      <div id="buildingFields" class="flex items-center gap-2">
+        <div class="flex flex-1 flex-col gap-2">
+          <input id="from" list="buildingList" placeholder="Dari gedung…" autocomplete="off" aria-label="Asal" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none">
+          <input id="to" list="buildingList" placeholder="Ke gedung…" autocomplete="off" aria-label="Tujuan" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none">
+        </div>
+        <button id="swapB" type="button" aria-label="Tukar asal dan tujuan" class="rounded-lg p-2 text-xl hover:bg-gray-100">⇅</button>
+      </div>
+      <div id="stopFields" class="hidden items-center gap-2">
+        <div class="flex flex-1 flex-col gap-2">
+          <select id="stopFrom" aria-label="Halte asal" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"></select>
+          <select id="stopTo" aria-label="Halte tujuan" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"></select>
+        </div>
+        <button id="swapS" type="button" aria-label="Tukar halte" class="rounded-lg p-2 text-xl hover:bg-gray-100">⇅</button>
+      </div>
+      <datalist id="buildingList"></datalist>
+    </div>
+
+    <button id="go" class="rounded-xl bg-brand py-3 font-semibold text-white hover:opacity-90 disabled:opacity-50">Cari rute</button>
+
+    <section id="result" aria-live="polite"></section>
+  </aside>
+
+  <section class="relative order-1 h-[42vh] md:order-2 md:h-auto md:flex-1">
+    <div id="map" class="absolute inset-0"></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'frontend/api.js' %}"></script>
+<script src="{% static 'frontend/map.js' %}"></script>
+<script src="{% static 'frontend/app.js' %}"></script>
+</body>
+</html>
