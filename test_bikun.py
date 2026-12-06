@@ -1,9 +1,9 @@
-from routing.services import get_nearest_bikun_stops
-
-stops = get_nearest_bikun_stops(
-    -6.3615,
-    106.8325
+from routing.services import (
+    find_bikun_trip,
+    get_nearest_bikun_stops_by_route,
 )
 
-for stop in stops:
-    print(stop.name, stop.line, stop.order)
+
+def test_bikun_helpers_are_available():
+    assert callable(get_nearest_bikun_stops_by_route)
+    assert callable(find_bikun_trip)

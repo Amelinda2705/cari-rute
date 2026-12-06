@@ -15,16 +15,30 @@ const MapView = (() => {
   });
 
   return {
-    clear() { layer.clearLayers(); pts.length = 0; },
-    line(latlngs, color, dashed) {
-      L.polyline(latlngs, { color, weight: 5, opacity: 0.9, dashArray: dashed ? "8 8" : null }).addTo(layer);
-      pts.push(...latlngs);
-    },
-    pin(latlng, label, color, tip, small) {
-      const m = L.marker(latlng, { icon: icon(color, label, small) }).addTo(layer);
-      if (tip) m.bindTooltip(tip);
-      pts.push(latlng);
-    },
-    fit() { if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [40, 40] }); },
+      clear() {
+          layer.clearLayers();
+          pts.length = 0;
+      },
+      line(latlngs, color, dashed = null) {
+          L.polyline(latlngs, {
+              color,
+              weight: 5,
+              opacity: 0.9,
+              dashArray: dashed || null,
+          }).addTo(layer);
+
+          pts.push(...latlngs);
+      },
+      pin(latlng, label, color, tip, small) {
+          const m = L.marker(latlng, { icon: icon(color, label, small) }).addTo(
+              layer,
+          );
+          if (tip) m.bindTooltip(tip);
+          pts.push(latlng);
+      },
+      fit() {
+          if (pts.length)
+              map.fitBounds(L.latLngBounds(pts), { padding: [40, 40] });
+      },
   };
 })();

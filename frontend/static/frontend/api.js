@@ -9,6 +9,8 @@ const Api = (() => {
     "Building node not available": "Data jalur untuk gedung ini belum tersedia.",
     "No direct Bikun route available": "Tidak ada Bikun langsung antara dua halte ini. Coba “Jalan + Bikun”.",
     "No Bikun route available": "Tidak ada rute Bikun untuk gedung ini.",
+    "No efficient Bikun route available":
+      "Rute ini lebih cepat ditempuh dengan jalan kaki, jadi Bikun tidak ditampilkan.",
     "No walking or Bikun path available": "Tidak ada jalur jalan kaki atau Bikun yang tersedia.",
   };
 

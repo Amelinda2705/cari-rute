@@ -1,8 +1,34 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
-from .services import calculate_multimodal_geometry, estimate_route_time, find_best_multimodal_route, find_bikun_trip, estimate_bikun_time, G_WALK, G_DRIVE, path_to_latlngs, route, estimate_opang_fare
+from .services import (
+    calculate_multimodal_geometry,
+    estimate_route_time,
+    find_best_multimodal_route,
+    find_bikun_trip,
+    estimate_bikun_time,
+    G_DRIVE,
+    building_walk_node,
+    get_walk_route_graph,
+    path_to_latlngs,
+    route,
+    estimate_opang_fare,
+)
 import networkx as nx
+import osmnx as ox
 from buildings.models import BikunStop, Building
+
+
+def _add_building_connectors(geometry, start, end):
+    """Sambungkan ujung rute ke titik gedung asal/tujuan."""
+    coords = [[start.lat, start.lng]] + geometry + [[end.lat, end.lng]]
+    cleaned = []
+
+    for point in coords:
+        if not cleaned or point != cleaned[-1]:
+            cleaned.append(point)
+
+    return cleaned
+
 
 @require_GET
 def bikun_stops_api(request):
@@ -92,13 +118,15 @@ def building_route_api(request):
         )
 
     if mode == "walking":
-        G = G_WALK
-        start_node = start.walk_node_id
-        end_node = end.walk_node_id
+        G = get_walk_route_graph()
+        start_node = building_walk_node(start)
+        end_node = building_walk_node(end)
     elif mode in ["motor", "car"]:
         G = G_DRIVE
-        start_node = start.drive_node_id
-        end_node = end.drive_node_id
+        # Snap ulang ke graph mobil terbaru (sudah termasuk service road),
+        # karena drive_node_id lama bisa menunjuk ke jalan yang jauh.
+        start_node = ox.distance.nearest_nodes(G, X=start.lng, Y=start.lat)
+        end_node = ox.distance.nearest_nodes(G, X=end.lng, Y=end.lat)
     else:
         return JsonResponse(
             {"error": "Invalid transport mode"},
@@ -106,28 +134,110 @@ def building_route_api(request):
         )
 
     try:
-        path, distance = route(G, start_node, end_node)
-        time_min = estimate_route_time(distance, mode)
+        path, road_distance = route(G, start_node, end_node)
+        road_geometry = path_to_latlngs(G, path)
+        geometry = road_geometry
+
+        start_walk_m = 0
+        end_walk_m = 0
+        start_walk_geometry = []
+        end_walk_geometry = []
+
+        if mode in ["motor", "car"]:
+            # Mobil tidak masuk ke gedung: ada jalan kaki sebentar ke jalan.
+            start_walk_m = ox.distance.great_circle(
+                start.lat,
+                start.lng,
+                G.nodes[start_node]["y"],
+                G.nodes[start_node]["x"],
+            )
+            end_walk_m = ox.distance.great_circle(
+                end.lat,
+                end.lng,
+                G.nodes[end_node]["y"],
+                G.nodes[end_node]["x"],
+            )
+            start_walk_geometry = [
+                [start.lat, start.lng],
+                [G.nodes[start_node]["y"], G.nodes[start_node]["x"]],
+            ]
+            end_walk_geometry = [
+                [G.nodes[end_node]["y"], G.nodes[end_node]["x"]],
+                [end.lat, end.lng],
+            ]
+            geometry = _add_building_connectors(road_geometry, start, end)
+
+        start_walk_min = estimate_route_time(start_walk_m, "walking")
+        end_walk_min = estimate_route_time(end_walk_m, "walking")
+        road_min = estimate_route_time(road_distance, mode)
+
+        if mode in ["motor", "car"]:
+            distance = road_distance + start_walk_m + end_walk_m
+            time_min = round(start_walk_min + road_min + end_walk_min, 2)
+        else:
+            distance = road_distance
+            time_min = road_min
 
         if mode == "motor":
             cost = estimate_opang_fare()
         else: 
             cost = 0
+
+        walking_distance = None
+        walking_min = None
+
+        if mode in ["motor", "car"]:
+            try:
+                _, walking_distance = route(
+                    get_walk_route_graph(),
+                    building_walk_node(start),
+                    building_walk_node(end),
+                )
+                walking_min = estimate_route_time(
+                    walking_distance,
+                    "walking",
+                )
+            except (ValueError, nx.NetworkXNoPath):
+                pass
     except ValueError:
         return JsonResponse(
             {"error": "Building node not available"},
             status=400
         )
 
+    recommend_walking = bool(
+        mode in ["motor", "car"]
+        and walking_min is not None
+        and walking_distance is not None
+        and walking_distance <= 2000
+        and walking_min + 1 < time_min
+    )
+
     data = {
         "start": start.name,
         "destination": end.name,
         "mode": mode,
         "dist_m": round(distance, 2),
-        "geometry": path_to_latlngs(G, path),
+        "geometry": geometry,
         "time_min": time_min,
         "cost": cost,
         "total_nodes": len(path),
+        "start_walk_geometry": start_walk_geometry,
+        "start_walk_m": round(start_walk_m, 2),
+        "start_walk_min": start_walk_min,
+        "road_geometry": road_geometry,
+        "road_m": round(road_distance, 2),
+        "road_min": road_min,
+        "end_walk_geometry": end_walk_geometry,
+        "end_walk_m": round(end_walk_m, 2),
+        "end_walk_min": end_walk_min,
+        "walking_distance_m": (
+            round(walking_distance, 2)
+            if walking_distance is not None
+            else None
+        ),
+        "walking_min": walking_min,
+        "recommend_walking": recommend_walking,
     }
 
     return JsonResponse(data)
@@ -157,7 +267,7 @@ def multimodal_route_api(request):
 
         if result is None:
             return JsonResponse(
-                {"error": "No Bikun route available"},
+                {"error": "No efficient Bikun route available"},
                 status=404
             )
 
@@ -171,7 +281,11 @@ def multimodal_route_api(request):
             "line": candidate["start_stop"].line,
             "start_stop": candidate["start_stop"].name,
             "end_stop": candidate["end_stop"].name,
+            "start_stop_id": candidate["start_stop"].id,
+            "end_stop_id": candidate["end_stop"].id,
             "estimate": result["estimate"],
+            "walking_distance_m": result.get("walking_distance_m"),
+            "walking_minutes": result.get("walking_minutes"),
             **geometry,
         }
 

@@ -898,11 +898,23 @@
 },
 {
   "model": "buildings.bikunstop",
+  "pk": 21,
+  "fields": {
+    "name": "Menwa",
+    "line": "Biru",
+    "order": 1,
+    "lat": -6.353451953365802,
+    "lng": 106.83164477348328,
+    "node_id": 11733087532
+  }
+},
+{
+  "model": "buildings.bikunstop",
   "pk": 7,
   "fields": {
     "name": "Stasiun Universitas Indonesia",
     "line": "Biru",
-    "order": 1,
+    "order": 2,
     "lat": -6.361072900888018,
     "lng": 106.83170076459645,
     "node_id": 4969602286
@@ -914,7 +926,7 @@
   "fields": {
     "name": "Fakultas Psikologi",
     "line": "Biru",
-    "order": 2,
+    "order": 3,
     "lat": -6.362909895214073,
     "lng": 106.8312082439661,
     "node_id": 10880072659
@@ -926,7 +938,7 @@
   "fields": {
     "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
     "line": "Biru",
-    "order": 3,
+    "order": 4,
     "lat": -6.361824959761697,
     "lng": 106.83015614748001,
     "node_id": 13510232671
@@ -938,7 +950,7 @@
   "fields": {
     "name": "Fakultas Ilmu Pengetahuan Budaya",
     "line": "Biru",
-    "order": 4,
+    "order": 5,
     "lat": -6.361169199139303,
     "lng": 106.82948291301727,
     "node_id": 11254796185
@@ -950,7 +962,7 @@
   "fields": {
     "name": "Fakultas Ekonomi dan Bisnis",
     "line": "Biru",
-    "order": 5,
+    "order": 6,
     "lat": -6.359607099327002,
     "lng": 106.82573050260542,
     "node_id": 8361118421
@@ -962,7 +974,7 @@
   "fields": {
     "name": "Fakultas Teknik",
     "line": "Biru",
-    "order": 6,
+    "order": 7,
     "lat": -6.361262498465908,
     "lng": 106.82330310344696,
     "node_id": 90647429
@@ -974,7 +986,7 @@
   "fields": {
     "name": "Vokasi",
     "line": "Biru",
-    "order": 7,
+    "order": 8,
     "lat": -6.365964096165133,
     "lng": 106.82177893817425,
     "node_id": 13507912743
@@ -986,7 +998,7 @@
   "fields": {
     "name": "Pusgiwa",
     "line": "Biru",
-    "order": 8,
+    "order": 9,
     "lat": -6.366829771900677,
     "lng": 106.82409569621086,
     "node_id": 678342792
@@ -998,7 +1010,7 @@
   "fields": {
     "name": "Fakultas Farmasi",
     "line": "Biru",
-    "order": 9,
+    "order": 10,
     "lat": -6.36813,
     "lng": 106.82731,
     "node_id": 9055205961
@@ -1010,7 +1022,7 @@
   "fields": {
     "name": "Balai Sidang",
     "line": "Biru",
-    "order": 10,
+    "order": 11,
     "lat": -6.36907,
     "lng": 106.82868,
     "node_id": 90651045
@@ -1022,7 +1034,7 @@
   "fields": {
     "name": "Balairung",
     "line": "Biru",
-    "order": 11,
+    "order": 12,
     "lat": -6.36913,
     "lng": 106.82963,
     "node_id": 5455795096
@@ -1034,7 +1046,7 @@
   "fields": {
     "name": "Stasiun Pondok Cina",
     "line": "Biru",
-    "order": 12,
+    "order": 13,
     "lat": -6.3681339472932335,
     "lng": 106.83161795139313,
     "node_id": 3757342568
@@ -1046,7 +1058,7 @@
   "fields": {
     "name": "Masjid UI",
     "line": "Biru",
-    "order": 13,
+    "order": 14,
     "lat": -6.3655942342627565,
     "lng": 106.83204710483551,
     "node_id": 3009762909
@@ -1058,7 +1070,7 @@
   "fields": {
     "name": "Fakultas Hukum",
     "line": "Biru",
-    "order": 14,
+    "order": 15,
     "lat": -6.364821188705773,
     "lng": 106.83203101158142,
     "node_id": 2977061969
@@ -1066,11 +1078,23 @@
 },
 {
   "model": "buildings.bikunstop",
-  "pk": 21,
+  "pk": 40,
+  "fields": {
+    "name": "Stasiun Universitas Indonesia",
+    "line": "Biru",
+    "order": 16,
+    "lat": -6.361072900888018,
+    "lng": 106.83170076459645,
+    "node_id": 4969602286
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 41,
   "fields": {
     "name": "Menwa",
     "line": "Biru",
-    "order": 15,
+    "order": 17,
     "lat": -6.353451953365802,
     "lng": 106.83164477348328,
     "node_id": 11733087532
@@ -1082,10 +1106,22 @@
   "fields": {
     "name": "Asrama Mahasiswa UI",
     "line": "Biru",
-    "order": 16,
+    "order": 18,
     "lat": -6.348371370044594,
     "lng": 106.82976588606834,
     "node_id": 1641112649
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 38,
+  "fields": {
+    "name": "Menwa",
+    "line": "Merah",
+    "order": 1,
+    "lat": -6.353431953365802,
+    "lng": 106.83164477348328,
+    "node_id": 11733087532
   }
 },
 {
@@ -1094,7 +1130,7 @@
   "fields": {
     "name": "Stasiun Universitas Indonesia",
     "line": "Merah",
-    "order": 1,
+    "order": 2,
     "lat": -6.361052900888018,
     "lng": 106.83170076459645,
     "node_id": 4969602286
@@ -1106,7 +1142,7 @@
   "fields": {
     "name": "Fakultas Hukum",
     "line": "Merah",
-    "order": 2,
+    "order": 3,
     "lat": -6.364901492199248,
     "lng": 106.83221206068993,
     "node_id": 2977100187
@@ -1118,7 +1154,7 @@
   "fields": {
     "name": "Stasiun Pondok Cina",
     "line": "Merah",
-    "order": 3,
+    "order": 4,
     "lat": -6.368212251024606,
     "lng": 106.83178257197142,
     "node_id": 3757342569
@@ -1130,7 +1166,7 @@
   "fields": {
     "name": "Rumpun Ilmu Kesehatan",
     "line": "Merah",
-    "order": 4,
+    "order": 5,
     "lat": -6.36987795182555,
     "lng": 106.8310546875,
     "node_id": 2976917513
@@ -1142,7 +1178,7 @@
   "fields": {
     "name": "Fakultas Kesehatan Masyarakat",
     "line": "Merah",
-    "order": 5,
+    "order": 6,
     "lat": -6.371677262480034,
     "lng": 106.8293622136116,
     "node_id": 90651042
@@ -1154,7 +1190,7 @@
   "fields": {
     "name": "Rumah Sakit UI",
     "line": "Merah",
-    "order": 6,
+    "order": 7,
     "lat": -6.37285,
     "lng": 106.82869,
     "node_id": 11540594439
@@ -1166,7 +1202,7 @@
   "fields": {
     "name": "Fakultas Ilmu Keperawatan",
     "line": "Merah",
-    "order": 7,
+    "order": 8,
     "lat": -6.371008186217929,
     "lng": 106.8268945813179,
     "node_id": 2976917547
@@ -1178,7 +1214,7 @@
   "fields": {
     "name": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
     "line": "Merah",
-    "order": 8,
+    "order": 9,
     "lat": -6.369828304090281,
     "lng": 106.8257811293006,
     "node_id": 2976864370
@@ -1190,7 +1226,7 @@
   "fields": {
     "name": "Sarana Olahraga",
     "line": "Merah",
-    "order": 9,
+    "order": 10,
     "lat": -6.366915739619239,
     "lng": 106.82448193430899,
     "node_id": 13507912767
@@ -1202,7 +1238,7 @@
   "fields": {
     "name": "Vokasi",
     "line": "Merah",
-    "order": 10,
+    "order": 11,
     "lat": -6.366036735678631,
     "lng": 106.8216535449028,
     "node_id": 2976857410
@@ -1214,7 +1250,7 @@
   "fields": {
     "name": "Fakultas Teknik",
     "line": "Merah",
-    "order": 11,
+    "order": 12,
     "lat": -6.361043911445512,
     "lng": 106.82325214147568,
     "node_id": 8343067144
@@ -1226,7 +1262,7 @@
   "fields": {
     "name": "Fakultas Ekonomi dan Bisnis",
     "line": "Merah",
-    "order": 12,
+    "order": 13,
     "lat": -6.35946048561971,
     "lng": 106.82582974433899,
     "node_id": 8361118420
@@ -1238,7 +1274,7 @@
   "fields": {
     "name": "Fakultas Ilmu Pengetahuan Budaya",
     "line": "Merah",
-    "order": 13,
+    "order": 14,
     "lat": -6.361254501381427,
     "lng": 106.82978868484497,
     "node_id": 7132601022
@@ -1250,7 +1286,7 @@
   "fields": {
     "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
     "line": "Merah",
-    "order": 14,
+    "order": 15,
     "lat": -6.361574,
     "lng": 106.830172,
     "node_id": 7132599257
@@ -1262,7 +1298,7 @@
   "fields": {
     "name": "Fakultas Psikologi",
     "line": "Merah",
-    "order": 15,
+    "order": 16,
     "lat": -6.36255935735158,
     "lng": 106.83111906051636,
     "node_id": 6791953797
@@ -1270,11 +1306,23 @@
 },
 {
   "model": "buildings.bikunstop",
-  "pk": 38,
+  "pk": 42,
+  "fields": {
+    "name": "Stasiun Universitas Indonesia",
+    "line": "Merah",
+    "order": 17,
+    "lat": -6.361052900888018,
+    "lng": 106.83170076459645,
+    "node_id": 4969602286
+  }
+},
+{
+  "model": "buildings.bikunstop",
+  "pk": 43,
   "fields": {
     "name": "Menwa",
     "line": "Merah",
-    "order": 16,
+    "order": 18,
     "lat": -6.353431953365802,
     "lng": 106.83164477348328,
     "node_id": 11733087532
@@ -1286,7 +1334,7 @@
   "fields": {
     "name": "Asrama Mahasiswa UI",
     "line": "Merah",
-    "order": 17,
+    "order": 19,
     "lat": -6.348351370044594,
     "lng": 106.82976588606834,
     "node_id": 1641112649

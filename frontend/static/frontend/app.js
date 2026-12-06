@@ -85,7 +85,11 @@
     function applyMode() {
         document.querySelectorAll(".mode").forEach((b) => {
             const on = b.dataset.mode === st.mode;
-            b.className = `mode rounded-lg px-1 py-2 ${on ? "bg-white font-semibold text-brand shadow-sm" : "text-gray-600"}`;
+            b.className = `mode rounded-lg px-1 py-2 transition-colors ${
+                on
+                    ? "bg-white font-semibold text-forest shadow-sm"
+                    : "text-gray-600 hover:bg-white/70"
+            }`;
         });
         MapView.clear();
         initial();
@@ -117,7 +121,22 @@
         const d = await Api.buildingRoute(from, to, st.mode);
         if (!d.geometry || d.geometry.length < 2)
             return msg("Rute tidak tersedia untuk pasangan gedung ini.");
-        MapView.line(d.geometry, ORANGE);
+
+        const hasLegs =
+            d.mode !== "walking" &&
+            Array.isArray(d.start_walk_geometry) &&
+            d.start_walk_geometry.length > 1;
+
+        if (hasLegs) {
+            if (d.start_walk_m > 1)
+                MapView.line(d.start_walk_geometry, ORANGE, "2 8");
+            MapView.line(d.road_geometry || d.geometry, GREEN);
+            if (d.end_walk_m > 1)
+                MapView.line(d.end_walk_geometry, ORANGE, "2 8");
+        } else {
+            MapView.line(d.geometry, ORANGE);
+        }
+
         MapView.pin(ll(bld(from)), "A", GREEN, d.start);
         MapView.pin(ll(bld(to)), "B", ORANGE, d.destination);
         MapView.fit();
@@ -129,9 +148,40 @@
                 { walking: "Jalan kaki", motor: "Motor", car: "Mobil" }[d.mode],
             ],
         ];
+        if (hasLegs) {
+            if (d.start_walk_m > 1)
+                rows.push([
+                    "Jalan kaki ke jalan",
+                    `${fmtDist(d.start_walk_m)} · ${fmtMin(d.start_walk_min)} menit`,
+                ]);
+            rows.push([
+                "Berkendara",
+                `${fmtDist(d.road_m)} · ${fmtMin(d.road_min)} menit`,
+            ]);
+            if (d.end_walk_m > 1)
+                rows.push([
+                    "Jalan kaki ke gedung",
+                    `${fmtDist(d.end_walk_m)} · ${fmtMin(d.end_walk_min)} menit`,
+                ]);
+        }
         if (d.mode === "motor" && d.cost > 0)
             rows.push(["Estimasi tarif ojek", rupiah(d.cost)]);
-        card({ head: "Rute", min: d.time_min, sub: fmtDist(d.dist_m), rows });
+        if (d.recommend_walking)
+            rows.push([
+                "Alternatif jalan kaki",
+                `${fmtDist(d.walking_distance_m)} · ${fmtMin(d.walking_min)} menit`,
+            ]);
+        card({
+            head: "Rute",
+            min: d.time_min,
+            sub: fmtDist(d.dist_m),
+            rows,
+            note: d.recommend_walking
+                ? "Rute kendaraan ini memutar. Untuk jarak ini, jalan kaki lebih cepat."
+                : hasLegs
+                  ? "Garis putus-putus adalah jalan kaki dari/ke gedung; garis penuh adalah rute kendaraan."
+                  : null,
+        });
     }
 
     /* ---------- Bikun tab: walking + Bikun journey ---------- */
@@ -179,7 +229,7 @@
     };
 
     async function runMulti() {
-        hasSearched = true;
+        st.hasSearched = true;
         const from = codeOf($("from")),
             to = codeOf($("to"));
         if (!from || !to)
@@ -194,12 +244,16 @@
                 /* optional */
             }
         }
-        const s1 = st.stops.find(
-            (s) => s.name === d.start_stop && s.line === d.line,
-        );
-        const s2 = st.stops.find(
-            (s) => s.name === d.end_stop && s.line === d.line,
-        );
+        const s1 =
+            st.stops.find((s) => s.id === d.start_stop_id) ||
+            st.stops.find(
+                (s) => s.name === d.start_stop && s.line === d.line,
+            );
+        const s2 =
+            st.stops.find((s) => s.id === d.end_stop_id) ||
+            st.stops.find(
+                (s) => s.name === d.end_stop && s.line === d.line,
+            );
 
         // Bikun leg detail from the existing bikun-trip endpoint (real backend data).
         let trip = null;
@@ -244,6 +298,10 @@
 
         const e = d.estimate || {},
             x = splitEstimate(e);
+        const walkNote =
+            d.walking_minutes && e.total_minutes > d.walking_minutes
+                ? ` Jalan kaki langsung sekitar ${fmtMin(d.walking_minutes)} menit, jadi untuk rute ini jalan kaki lebih cepat.`
+                : "";
         const bikunRows = [
             ["Jalur", d.line],
             ["Naik di", d.start_stop],
@@ -271,7 +329,7 @@
         ${seg({ color: ORANGE, dashed: true, title: `3. Jalan kaki ke ${d.destination}`, rows: [["Dari halte", d.end_stop], ...x.w2] })}
       </ol>
       ${x.other.length ? `<dl class="mt-3 space-y-1 text-sm">${x.other.map(([k, v]) => `<div class="flex justify-between gap-3"><dt class="text-gray-500">${esc(k)}</dt><dd class="font-medium">${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-      <p class="mt-3 text-xs text-gray-500">Garis oranye menunjukkan jalur jalan kaki. Garis hijau menghubungkan halte Bikun sesuai urutan jalurnya.</p>
+      <p class="mt-3 text-xs text-gray-500">Garis oranye menunjukkan jalur jalan kaki. Garis hijau mengikuti jalur Bikun satu arah; bus bisa memutar melewati halte lain sebelum sampai tujuan.${esc(walkNote)}</p>
     </div>`);
     }
 
