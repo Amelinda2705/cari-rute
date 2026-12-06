@@ -177,6 +177,9 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
+# Django collectstatic
+staticfiles/
+
 # pytype static type analyzer
 .pytype/
 
