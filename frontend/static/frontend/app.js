@@ -17,6 +17,7 @@
     const st = {
         mode: "walking",
         buildings: [],
+        options: [],
         stops: [],
         labels: new Map(),
         hasSearched: false,
@@ -67,19 +68,165 @@
         st.buildings = list;
         const counts = {};
         list.forEach((b) => (counts[b.name] = (counts[b.name] || 0) + 1));
-        $("buildingList").innerHTML = "";
-        list.forEach((b) => {
+        st.labels.clear();
+        st.options = list.map((b) => {
             const label = labelOf(b, counts[b.name] > 1);
             st.labels.set(label, b.code);
-            $("buildingList").insertAdjacentHTML(
-                "beforeend",
-                `<option value="${esc(label)}">${esc(b.faculty || "")}</option>`,
-            );
+            return {
+                label,
+                building: b,
+                search: normalize(`${label} ${b.code} ${b.faculty || ""}`),
+            };
         });
+        st.options.sort((a, b) => a.label.localeCompare(b.label, "id"));
     }
     const fillStops = (stops) => {
         st.stops = stops;
     };
+
+    /* ---------- pencarian gedung (combobox sendiri) ---------- */
+    const normalize = (s) =>
+        String(s || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    const rankOptions = (query) => {
+        if (!query) return st.options.slice();
+
+        return st.options
+            .filter((option) => option.search.includes(query))
+            .map((option) => {
+                const label = option.label.toLowerCase();
+                const code = option.building.code.toLowerCase();
+                let rank = 3; // cocok lewat fakultas saja
+                if (label.startsWith(query)) rank = 0;
+                else if (label.includes(query)) rank = 1;
+                else if (code.includes(query)) rank = 2;
+                return { option, rank };
+            })
+            .sort(
+                (a, b) =>
+                    a.rank - b.rank ||
+                    a.option.label.localeCompare(b.option.label, "id"),
+            )
+            .map((entry) => entry.option);
+    };
+
+    function createCombobox(input, panel, nextInput) {
+        let items = [];
+        let active = -1;
+
+        const close = () => {
+            panel.hidden = true;
+            input.setAttribute("aria-expanded", "false");
+            input.removeAttribute("aria-activedescendant");
+            active = -1;
+        };
+
+        const optionHtml = (option, index) => `
+            <div
+                role="option"
+                id="${input.id}-opt-${index}"
+                data-index="${index}"
+                aria-selected="${index === active}"
+                class="cursor-pointer px-3 py-2 text-sm hover:bg-gray-100"
+            >
+                <span class="block">${esc(option.label)}</span>
+                ${option.building.faculty ? `<span class="block text-xs text-gray-500">${esc(option.building.faculty)}</span>` : ""}
+            </div>`;
+
+        const render = () => {
+            const query = normalize(input.value);
+            items = rankOptions(query).slice(0, 40);
+            active = -1;
+
+            panel.innerHTML = items.length
+                ? items.map(optionHtml).join("")
+                : `<p class="px-3 py-2 text-sm text-gray-500">${
+                      st.options.length ? "Gedung tidak ditemukan." : "Memuat gedung…"
+                  }</p>`;
+            panel.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+            input.removeAttribute("aria-activedescendant");
+        };
+
+        const highlight = () => {
+            panel.querySelectorAll('[role="option"]').forEach((el, index) => {
+                el.classList.toggle("bg-gray-100", index === active);
+                el.setAttribute("aria-selected", String(index === active));
+            });
+            const current = panel.querySelector(`#${input.id}-opt-${active}`);
+            if (current) {
+                input.setAttribute("aria-activedescendant", current.id);
+                current.scrollIntoView({ block: "nearest" });
+            } else {
+                input.removeAttribute("aria-activedescendant");
+            }
+        };
+
+        const choose = (option) => {
+            input.value = option.label;
+            input.dataset.code = option.building.code;
+            close();
+            if (nextInput && !nextInput.value.trim()) nextInput.focus();
+        };
+
+        input.addEventListener("focus", () => {
+            if (input.dataset.code) input.select();
+            render();
+        });
+        input.addEventListener("click", render);
+
+        input.addEventListener("input", () => {
+            delete input.dataset.code;
+            render();
+        });
+
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                if (panel.hidden) return render();
+                if (!items.length) return;
+                if (event.key === "ArrowDown") {
+                    active = (active + 1) % items.length;
+                } else {
+                    active = active <= 0 ? items.length - 1 : active - 1;
+                }
+                highlight();
+            } else if (event.key === "Enter" && !panel.hidden && active >= 0) {
+                event.preventDefault();
+                choose(items[active]);
+            } else if (event.key === "Escape") {
+                close();
+            }
+        });
+
+        // Tahan fokus di input saat menekan opsi, lalu pilih pada event click.
+        panel.addEventListener("mousedown", (event) => {
+            if (event.target.closest('[role="option"]')) event.preventDefault();
+        });
+
+        panel.addEventListener("click", (event) => {
+            const option = event.target.closest('[role="option"]');
+            if (!option) return;
+            choose(items[Number(option.dataset.index)]);
+        });
+
+        input.addEventListener("blur", () => {
+            window.setTimeout(() => {
+                close();
+                if (!input.dataset.code) {
+                    // Tetap terima kalau pengguna mengetik/menempel nama persis.
+                    const exact = st.options.find(
+                        (option) => option.label === input.value.trim(),
+                    );
+                    if (exact) input.dataset.code = exact.building.code;
+                }
+            }, 120);
+        });
+    }
 
     /* ---------- UI wiring ---------- */
     function applyMode() {
@@ -102,12 +249,19 @@
         }),
     );
     $("swapB").addEventListener("click", () => {
-        [$("from").value, $("to").value] = [$("to").value, $("from").value];
+        const from = $("from"),
+            to = $("to");
+        [from.value, to.value] = [to.value, from.value];
+        [from.dataset.code, to.dataset.code] = [
+            to.dataset.code || "",
+            from.dataset.code || "",
+        ];
     });
     $("go").addEventListener("click", run);
 
     /* ---------- searches ---------- */
-    const codeOf = (el) => st.labels.get(el.value.trim());
+    const codeOf = (el) =>
+        el.dataset.code || st.labels.get(el.value.trim()) || null;
     const bld = (code) => st.buildings.find((b) => b.code === code);
     const ll = (o) => [o.lat, o.lng];
 
@@ -115,7 +269,7 @@
         const from = codeOf($("from")),
             to = codeOf($("to"));
         if (!from || !to)
-            return msg("Pilih gedung asal dan tujuan dari daftar saran.");
+            return msg("Pilih gedung asal dan tujuan dari daftar.");
         if (from === to)
             return msg("Asal dan tujuan sama. Pilih gedung yang berbeda.");
         const d = await Api.buildingRoute(from, to, st.mode);
@@ -233,7 +387,7 @@
         const from = codeOf($("from")),
             to = codeOf($("to"));
         if (!from || !to)
-            return msg("Pilih gedung asal dan tujuan dari daftar saran.");
+            return msg("Pilih gedung asal dan tujuan dari daftar.");
         if (from === to)
             return msg("Asal dan tujuan sama. Pilih gedung yang berbeda.");
         const d = await Api.multimodal(from, to);
@@ -350,6 +504,8 @@
 
     /* ---------- init ---------- */
     applyMode();
+    createCombobox($("from"), $("fromList"), $("to"));
+    createCombobox($("to"), $("toList"));
     Api.buildings()
         .then(fillBuildings)
         .catch((e) =>

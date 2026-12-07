@@ -111,22 +111,42 @@
                 <div class="rounded-xl border border-gray-200 p-3">
                     <div id="buildingFields" class="flex items-center gap-2">
                         <div class="flex flex-1 flex-col gap-2">
-                            <input
-                                id="from"
-                                list="buildingList"
-                                placeholder="Dari gedung…"
-                                autocomplete="off"
-                                aria-label="Asal"
-                                class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none"
-                            />
-                            <input
-                                id="to"
-                                list="buildingList"
-                                placeholder="Ke gedung…"
-                                autocomplete="off"
-                                aria-label="Tujuan"
-                                class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none"
-                            />
+                            <div class="relative">
+                                <input
+                                    id="from"
+                                    placeholder="Dari gedung…"
+                                    autocomplete="off"
+                                    role="combobox"
+                                    aria-expanded="false"
+                                    aria-controls="fromList"
+                                    aria-autocomplete="list"
+                                    aria-label="Asal"
+                                    class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none"
+                                />
+                                <div
+                                    id="fromList"
+                                    role="listbox"
+                                    class="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto overscroll-contain rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+                                ></div>
+                            </div>
+                            <div class="relative">
+                                <input
+                                    id="to"
+                                    placeholder="Ke gedung…"
+                                    autocomplete="off"
+                                    role="combobox"
+                                    aria-expanded="false"
+                                    aria-controls="toList"
+                                    aria-autocomplete="list"
+                                    aria-label="Tujuan"
+                                    class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-brand focus:outline-none"
+                                />
+                                <div
+                                    id="toList"
+                                    role="listbox"
+                                    class="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto overscroll-contain rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+                                ></div>
+                            </div>
                         </div>
                         <button
                             id="swapB"
@@ -159,7 +179,6 @@
                             ⇅
                         </button>
                     </div>
-                    <datalist id="buildingList"></datalist>
                 </div>
 
                 <button id="go" class="rounded-xl bg-brand py-3 font-semibold text-forest shadow-sm hover:bg-yellow-400 disabled:opacity-50">
