@@ -31,6 +31,10 @@ elif _public_domain:
 else:
     CSRF_TRUSTED_ORIGINS = []
 
+# Di Railway filesystem bersifat sementara. DB_PATH bisa diarahkan ke volume
+# kalau nanti butuh data yang benar-benar persisten.
+DATABASES["default"]["NAME"] = os.environ.get("DB_PATH", BASE_DIR / "db.sqlite3")  # noqa: F405
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 

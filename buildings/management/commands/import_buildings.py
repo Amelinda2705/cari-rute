@@ -2,6 +2,7 @@
 import csv
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from buildings.models import Building
 
@@ -10,7 +11,7 @@ class Command(BaseCommand):
     help = "Import building data from CSV"
 
     def handle(self, *args, **options):
-        csv_path = Path("data/buildings.csv")
+        csv_path = Path(settings.BASE_DIR) / "data" / "buildings.csv"
 
         if not csv_path.exists():
             self.stdout.write(
