@@ -3,12 +3,33 @@ import os
 from .settings import *  # noqa: F403, F405
 
 DEBUG = False
-ALLOWED_HOSTS = ["*"]
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", "*").split(",")
+    if host.strip()
+]
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
     "django-insecure-change-me-for-production",
 )
+
+# Railway menerminasi TLS di proxy, jadi Django perlu tahu request aslinya HTTPS.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Domain publik Railway (mis. carirute.up.railway.app) dipakai untuk validasi
+# CSRF saat login admin atau request POST.
+_public_domain = os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+_trusted_origins = os.environ.get("CSRF_TRUSTED_ORIGINS", "")
+if _trusted_origins:
+    CSRF_TRUSTED_ORIGINS = [
+        origin.strip() for origin in _trusted_origins.split(",") if origin.strip()
+    ]
+elif _public_domain:
+    CSRF_TRUSTED_ORIGINS = [f"https://{_public_domain}"]
+else:
+    CSRF_TRUSTED_ORIGINS = []
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
@@ -18,7 +39,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
