@@ -64,10 +64,11 @@
             >
         </header>
 
-        <main class="flex min-h-0 flex-1 flex-col md:flex-row">
+        <main class="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden">
             <aside
-                class="order-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-gray-200 p-5 md:order-1 md:w-[390px] md:flex-none md:border-r"
+                class="contents md:order-1 md:flex md:min-h-0 md:w-[390px] md:flex-none md:flex-col md:gap-4 md:overflow-y-auto md:border-r md:border-gray-200 md:p-5"
             >
+                <div id="searchPanel" class="order-1 flex flex-col gap-4 p-5 md:order-1 md:p-0">
                 <div>
                     <h1 class="text-2xl font-semibold">
                         Mau ke mana hari ini?
@@ -131,6 +132,7 @@
                                 <div
                                     id="fromList"
                                     role="listbox"
+                                    hidden
                                     class="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto overscroll-contain rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
                                 ></div>
                             </div>
@@ -149,6 +151,7 @@
                                 <div
                                     id="toList"
                                     role="listbox"
+                                    hidden
                                     class="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto overscroll-contain rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
                                 ></div>
                             </div>
@@ -189,12 +192,14 @@
                 <button id="go" class="rounded-xl bg-brand py-3 font-semibold text-forest shadow-sm hover:bg-yellow-400 disabled:opacity-50">
                     Cari rute
                 </button>
+            </div>
 
-                <section id="result" aria-live="polite"></section>
             </aside>
 
+            <section id="result" aria-live="polite" class="order-3 px-5 pb-5 pt-4 md:order-2 md:p-0"></section>
+
             <section
-                class="relative order-1 h-[42vh] md:order-2 md:h-auto md:flex-1"
+                class="relative order-2 h-[40vh] min-h-[280px] md:order-2 md:h-auto md:min-h-0 md:flex-1"
             >
                 <div id="map" class="absolute inset-0"></div>
             </section>

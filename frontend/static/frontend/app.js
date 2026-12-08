@@ -55,19 +55,34 @@
         });
     }
 
-    function card({ head, min, sub, rows = [], note, stopsList }) {
+    const MODE_BADGES = {
+        walking: { label: "Jalan kaki", background: "#FFEDD5", color: "#9A3412" },
+        motor: { label: "Motor", background: "#D1FAE5", color: "#065F46" },
+        car: { label: "Mobil", background: "#DBEAFE", color: "#1E40AF" },
+    };
+    const modeBadge = (mode) => {
+        const style = MODE_BADGES[mode] || MODE_BADGES.car;
+        return `<span class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background:${style.background};color:${style.color}">${esc(style.label)}</span>`;
+    };
+    function card({ head, mode, from, to, min, sub, rows = [], note, stopsList }) {
         const dl = rows
             .map(
                 ([k, v]) =>
-                    `<div class="flex justify-between gap-3"><dt class="text-gray-500">${esc(k)}</dt><dd class="text-right font-medium">${esc(v)}</dd></div>`,
+                    `<div class="flex justify-between gap-3"><dt class="shrink-0 text-gray-500">${esc(k)}</dt><dd class="min-w-0 break-words text-right font-medium">${esc(v)}</dd></div>`,
             )
             .join("");
         const ol = stopsList
             ? `<ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">${stopsList.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`
             : "";
         return view(`<div class="rounded-xl border border-forest/20 bg-mist p-4">
-      <p class="text-sm font-semibold">${esc(head)}</p>
-      <div class="mt-2 flex items-end gap-2"><span class="text-5xl font-semibold leading-none">${fmtMin(min)}</span><span class="pb-1 text-sm text-gray-600">menit</span>
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold">${esc(head)}</p>
+          ${from && to ? `<p class="mt-1 truncate text-xs text-gray-500">${esc(from)} → ${esc(to)}</p>` : ""}
+        </div>
+        ${mode ? modeBadge(mode) : ""}
+      </div>
+      <div class="mt-3 flex items-end gap-2"><span class="text-5xl font-semibold leading-none">${fmtMin(min)}</span><span class="pb-1 text-sm text-gray-600">menit</span>
         ${sub ? `<span class="ml-auto border-l border-forest/20 pl-3 text-lg font-medium">${esc(sub)}</span>` : ""}</div>
       <dl class="mt-3 space-y-1 text-sm">${dl}</dl>${ol}
       ${note ? `<p class="mt-3 text-xs text-gray-500">${esc(note)}</p>` : ""}</div>`);
@@ -401,14 +416,7 @@
         MapView.pin(ll(bld(from)), "A", GREEN, d.start);
         MapView.pin(ll(bld(to)), "B", ORANGE, d.destination);
         MapView.fit();
-        const rows = [
-            ["Dari", d.start],
-            ["Ke", d.destination],
-            [
-                "Moda",
-                { walking: "Jalan kaki", motor: "Motor", car: "Mobil" }[d.mode],
-            ],
-        ];
+        const rows = [];
         if (hasLegs) {
             if (d.start_walk_m > 1)
                 rows.push([
@@ -434,6 +442,9 @@
             ]);
         card({
             head: "Rute",
+            mode: d.mode,
+            from: d.start,
+            to: d.destination,
             min: d.time_min,
             sub: fmtDist(d.dist_m),
             rows,
