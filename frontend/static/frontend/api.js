@@ -35,7 +35,12 @@ const Api = (() => {
   return {
     buildings: () => get("/api/buildings"),
     bikunStops: () => get("/api/routing/bikun-stops/"),
-    bikunTrip: (startId, endId) => get("/api/routing/bikun-trip/", { start_id: startId, end_id: endId }),
+    bikunTrip: (startId, endId, withGeometry = true) =>
+      get("/api/routing/bikun-trip/", {
+        start_id: startId,
+        end_id: endId,
+        ...(withGeometry ? {} : { geometry: 0 }),
+      }),
     buildingRoute: (from, to, mode) => get("/api/routing/building-route/", { from, to, mode }),
     multimodal: (from, to) => get("/api/routing/multimodal-route/", { from, to }),
   };

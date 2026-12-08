@@ -25,18 +25,23 @@ class Command(BaseCommand):
             count = 0
 
             for row in reader:
+                defaults = {
+                    "name": row["name"],
+                    "faculty": row["faculty"],
+                    "lat": float(row["lat"]),
+                    "lng": float(row["lng"]),
+                }
+
+                # CSV lama tidak menyimpan node graph. Jangan timpa node yang
+                # sudah ada di fixture dengan NULL saat seeding.
+                for field in ("walk_node_id", "drive_node_id"):
+                    value = (row.get(field) or "").strip()
+                    if value:
+                        defaults[field] = int(value)
+
                 Building.objects.update_or_create(
                     code=row["code"],
-                    defaults={
-                        "name": row["name"],
-                        "faculty": row["faculty"],
-                        "lat": float(row["lat"]),
-                        "lng": float(row["lng"]),
-                        "walk_node_id": int(row["walk_node_id"])
-                            if row["walk_node_id"] else None,
-                        "drive_node_id": int(row["drive_node_id"])
-                            if row["drive_node_id"] else None,
-                    }
+                    defaults=defaults,
                 )
                 count += 1
 

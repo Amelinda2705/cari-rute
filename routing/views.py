@@ -6,6 +6,7 @@ from .services import (
     find_best_multimodal_route,
     find_bikun_trip,
     estimate_bikun_time,
+    get_bikun_geometry,
     G_DRIVE,
     building_walk_node,
     get_walk_route_graph,
@@ -82,6 +83,8 @@ def bikun_trip_api(request):
         "start": start.name,
         "destination": end.name,
         "line": start.line,
+        "start_stop_id": start.id,
+        "end_stop_id": end.id,
         "stops": [
             {
                 "id": stop.id,
@@ -92,6 +95,11 @@ def bikun_trip_api(request):
         ],
         "estimate": estimate,
     }
+
+    # Geometry cukup diminta oleh mode "Halte ke halte". Mode "Jalan + Bikun"
+    # sudah mendapat geometry dari endpoint multimodal.
+    if request.GET.get("geometry", "1").lower() not in ("0", "false", "no"):
+        data["geometry"] = get_bikun_geometry(trip)
 
     return JsonResponse(data)
         

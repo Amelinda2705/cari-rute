@@ -1,9 +1,15 @@
 const MapView = (() => {
   const map = L.map("map", { zoomControl: true }).setView([-6.3608, 106.8272], 15);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  }).addTo(map);
+  // Tile OSM publik diblokir untuk aplikasi yang di-deploy (kebijakan tile
+  // usage). Pakai basemap Esri World Street Map yang bisa dipakai langsung.
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 19,
+      attribution:
+        'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    },
+  ).addTo(map);
   const layer = L.layerGroup().addTo(map);
   const pts = [];
 

@@ -14,8 +14,10 @@
         );
     const ORANGE = "#D95A30",
         GREEN = "#2F6B4F";
+    const LINE_COLORS = { Biru: "#2563eb", Merah: "#dc2626" };
     const st = {
         mode: "walking",
+        sub: "multi",
         buildings: [],
         options: [],
         stops: [],
@@ -29,6 +31,8 @@
             : Math.round(m) + " m";
     const fmtMin = (m) => Math.max(1, Math.round(m));
     const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+    const lineBadge = (line) =>
+        `<span class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background:${LINE_COLORS[line] || "#374151"}">Bikun ${esc(line)}</span>`;
 
     /* ---------- result states ---------- */
     const view = (html) => {
@@ -43,6 +47,13 @@
         view(
             `<p class="animate-pulse rounded-xl bg-gray-50 p-4 text-sm text-gray-500">Mencari rute…</p>`,
         );
+    // Di layar kecil hasil ada di bawah peta; geser sedikit supaya langsung terlihat.
+    function revealResult() {
+        if (!window.matchMedia("(max-width: 767px)").matches) return;
+        window.requestAnimationFrame(() => {
+            $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
 
     function card({ head, min, sub, rows = [], note, stopsList }) {
         const dl = rows
@@ -82,7 +93,65 @@
     }
     const fillStops = (stops) => {
         st.stops = stops;
+        fillStopSelects();
     };
+
+    const stopById = (id) =>
+        st.stops.find((s) => String(s.id) === String(id));
+
+    function stopOptions(list, placeholder) {
+        const groups = new Map();
+        list.forEach((s) => {
+            if (!groups.has(s.line)) groups.set(s.line, []);
+            groups.get(s.line).push(s);
+        });
+
+        let html = `<option value="">${esc(placeholder)}</option>`;
+        groups.forEach((stops, line) => {
+            html += `<optgroup label="Jalur ${esc(line)}">`;
+            stops.forEach((s) => {
+                html += `<option value="${s.id}">${esc(s.name)}</option>`;
+            });
+            html += "</optgroup>";
+        });
+        return html;
+    }
+
+    // Tujuan hanya berisi halte pada jalur yang sama dengan halte asal.
+    function refreshStopTo() {
+        const start = stopById($("stopFrom").value);
+        const current = $("stopTo").value;
+        const list = start
+            ? st.stops.filter(
+                  (s) => s.line === start.line && s.id !== start.id,
+              )
+            : st.stops;
+        $("stopTo").innerHTML = stopOptions(
+            list,
+            start
+                ? `Pilih halte tujuan (jalur ${start.line})`
+                : "Pilih halte tujuan",
+        );
+        if ([...$("stopTo").options].some((o) => o.value === current)) {
+            $("stopTo").value = current;
+        }
+    }
+
+    function fillStopSelects() {
+        const from = $("stopFrom");
+        const to = $("stopTo");
+        const fromValue = from.value;
+        const toValue = to.value;
+
+        from.innerHTML = stopOptions(st.stops, "Pilih halte asal");
+        if ([...from.options].some((o) => o.value === fromValue)) {
+            from.value = fromValue;
+        }
+        refreshStopTo();
+        if ([...to.options].some((o) => o.value === toValue)) {
+            to.value = toValue;
+        }
+    }
 
     /* ---------- pencarian gedung (combobox sendiri) ---------- */
     const normalize = (s) =>
@@ -237,15 +306,41 @@
                     ? "bg-white font-semibold text-forest shadow-sm"
                     : "text-gray-600 hover:bg-white/70"
             }`;
+            b.setAttribute("aria-pressed", String(on));
         });
+        document.querySelectorAll(".sub").forEach((b) => {
+            const on = b.dataset.sub === st.sub;
+            b.className = `sub rounded-lg border px-2 py-1.5 transition-colors ${
+                on
+                    ? "border-forest bg-forest text-white"
+                    : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+            }`;
+            b.setAttribute("aria-pressed", String(on));
+        });
+
+        const bikun = st.mode === "bikun";
+        const trip = bikun && st.sub === "trip";
+        $("bikunSub").style.display = bikun ? "grid" : "none";
+        $("buildingFields").style.display = trip ? "none" : "flex";
+        $("stopFields").style.display = trip ? "flex" : "none";
+
         MapView.clear();
         initial();
     }
     document.querySelectorAll(".mode").forEach((b) =>
         b.addEventListener("click", () => {
+            if (st.mode === b.dataset.mode) return;
             st.mode = b.dataset.mode;
             applyMode();
             if (st.hasSearched) run();
+        }),
+    );
+    document.querySelectorAll(".sub").forEach((b) =>
+        b.addEventListener("click", () => {
+            if (st.sub === b.dataset.sub) return;
+            st.sub = b.dataset.sub;
+            applyMode();
+            if (st.sub === "trip") $("stopFrom").focus();
         }),
     );
     $("swapB").addEventListener("click", () => {
@@ -257,6 +352,18 @@
             from.dataset.code || "",
         ];
     });
+    $("swapS").addEventListener("click", () => {
+        const from = $("stopFrom");
+        const to = $("stopTo");
+        if (!from.value || !to.value) return;
+        const fromValue = from.value;
+        from.value = to.value;
+        refreshStopTo();
+        if ([...to.options].some((o) => o.value === fromValue)) {
+            to.value = fromValue;
+        }
+    });
+    $("stopFrom").addEventListener("change", refreshStopTo);
     $("go").addEventListener("click", run);
 
     /* ---------- searches ---------- */
@@ -336,51 +443,20 @@
                   ? "Garis putus-putus adalah jalan kaki dari/ke gedung; garis penuh adalah rute kendaraan."
                   : null,
         });
+        revealResult();
     }
 
-    /* ---------- Bikun tab: walking + Bikun journey ---------- */
-    const humanize = (k) => {
-        const s = k.replace(/_(minutes|m)$/, "").replace(/_/g, " ");
-        return s.charAt(0).toUpperCase() + s.slice(1);
-    };
-    const fmtVal = (k, v) =>
-        /_minutes$/.test(k)
-            ? `${fmtMin(v)} menit`
-            : /_m$/.test(k)
-              ? fmtDist(v)
-              : String(v);
+    /* ---------- Bikun: jalan + Bikun & halte ke halte ---------- */
+    const distLabel = (m) =>
+        m === undefined || m === null || m <= 0 ? "" : ` · ${fmtDist(m)}`;
 
-    // Group the backend's estimate fields by segment, only when the field name makes it clear.
-    function splitEstimate(e) {
-        const out = { w1: [], w2: [], other: [] };
-        Object.entries(e || {}).forEach(([k, v]) => {
-            if (typeof v !== "number" || k === "total_minutes") return;
-            const key = k.toLowerCase(),
-                row = [humanize(k), fmtVal(k, v)];
-            if (!key.includes("walk")) out.other.push(row);
-            else if (/start|first|origin|board|depart|from/.test(key))
-                out.w1.push(row);
-            else if (/end|last|dest|alight|arriv|final/.test(key))
-                out.w2.push(row);
-            else out.other.push(row);
-        });
-        return out;
-    }
-
-    const seg = ({ color, dashed, title, rows = [], list }) => {
-        const dl = rows
-            .map(
-                ([k, v]) =>
-                    `<div class="flex justify-between gap-3"><dt class="text-gray-500">${esc(k)}</dt><dd class="text-right font-medium">${esc(v)}</dd></div>`,
-            )
+    const stopItems = (names) =>
+        names
+            .map((name, i) => {
+                const edge = i === 0 || i === names.length - 1;
+                return `<li class="flex gap-2 ${edge ? "font-semibold text-forest" : ""}"><span class="w-5 shrink-0 text-right text-gray-400">${i + 1}.</span><span>${esc(name)}</span></li>`;
+            })
             .join("");
-        const ol = list
-            ? `<ol class="mt-2 list-decimal space-y-0.5 pl-5">${list.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`
-            : "";
-        return `<li class="rounded-lg bg-white p-3" style="border-left:4px ${dashed ? "dotted" : "solid"} ${color}">
-      <p class="text-sm font-semibold">${esc(title)}</p>
-      <dl class="mt-1 space-y-0.5 text-sm">${dl}</dl>${ol}</li>`;
-    };
 
     async function runMulti() {
         st.hasSearched = true;
@@ -390,7 +466,15 @@
             return msg("Pilih gedung asal dan tujuan dari daftar.");
         if (from === to)
             return msg("Asal dan tujuan sama. Pilih gedung yang berbeda.");
-        const d = await Api.multimodal(from, to);
+
+        let d;
+        try {
+            d = await Api.multimodal(from, to);
+        } catch (e) {
+            if (e.status === 404) return bikunUnavailable(from, to);
+            throw e;
+        }
+
         if (!st.stops.length) {
             try {
                 fillStops((await Api.bikunStops()).stops);
@@ -409,82 +493,239 @@
                 (s) => s.name === d.end_stop && s.line === d.line,
             );
 
-        // Bikun leg detail from the existing bikun-trip endpoint (real backend data).
+        // Detail perjalanan Bikun dari endpoint bikun-trip.
         let trip = null;
         if (s1 && s2) {
             try {
-                trip = await Api.bikunTrip(s1.id, s2.id);
+                trip = await Api.bikunTrip(s1.id, s2.id, false);
             } catch {
-                /* keep multimodal result */
+                /* tetap tampilkan hasil multimodal */
             }
         }
-        const tripStops = trip
-            ? trip.stops
-                  .map((s) => st.stops.find((x) => x.id === s.id))
-                  .filter(Boolean)
-            : [];
-
-        const A = ll(bld(from)),
-            B = ll(bld(to));
 
         // 1. Jalan kaki: gedung asal -> halte naik
         if (d.start_walk_geometry?.length > 1) {
             MapView.line(d.start_walk_geometry, ORANGE, "2 8");
         }
 
-        // 2. Bikun: halte naik -> halte turun
+        // 2. Bikun: halte naik -> halte turun, warna sesuai jalur.
+        const bikunColor = LINE_COLORS[d.line] || GREEN;
         if (d.bikun_geometry?.length > 1) {
-            MapView.line(d.bikun_geometry, GREEN);
+            MapView.line(d.bikun_geometry, bikunColor);
         }
 
         // 3. Jalan kaki: halte turun -> gedung tujuan
         if (d.end_walk_geometry?.length > 1) {
             MapView.line(d.end_walk_geometry, ORANGE, "2 8");
         }
-        tripStops
-            .slice(1, -1)
-            .forEach((s) => MapView.pin(ll(s), "", GREEN, s.name, true));
-        MapView.pin(A, "A", GREEN, d.start);
-        if (s1) MapView.pin(ll(s1), "", GREEN, `Naik: ${s1.name}`, true);
-        if (s2) MapView.pin(ll(s2), "", GREEN, `Turun: ${s2.name}`, true);
-        MapView.pin(B, "B", ORANGE, d.destination);
+        if (trip) {
+            trip.stops
+                .slice(1, -1)
+                .map((s) => st.stops.find((x) => x.id === s.id))
+                .filter(Boolean)
+                .forEach((s) =>
+                    MapView.pin(ll(s), "", bikunColor, s.name, true),
+                );
+        }
+        MapView.pin(ll(bld(from)), "A", GREEN, d.start);
+        if (s1) MapView.pin(ll(s1), "", bikunColor, `Naik: ${s1.name}`, true);
+        if (s2)
+            MapView.pin(ll(s2), "", bikunColor, `Turun: ${s2.name}`, true);
+        MapView.pin(ll(bld(to)), "B", ORANGE, d.destination);
         MapView.fit();
 
-        const e = d.estimate || {},
-            x = splitEstimate(e);
-        const walkNote =
-            d.walking_minutes && e.total_minutes > d.walking_minutes
-                ? ` Jalan kaki langsung sekitar ${fmtMin(d.walking_minutes)} menit, jadi untuk rute ini jalan kaki lebih cepat.`
-                : "";
-        const bikunRows = [
-            ["Jalur", d.line],
-            ["Naik di", d.start_stop],
-            ["Turun di", d.end_stop],
-        ];
-        if (trip)
-            bikunRows.push(
-                ["Jarak", fmtDist(trip.estimate.distance_m)],
-                [
-                    "Waktu di bus",
-                    `${fmtMin(trip.estimate.travel_minutes)} menit`,
-                ],
-                [
-                    "Waktu tunggu",
-                    `${fmtMin(trip.estimate.waiting_minutes)} menit`,
-                ],
-            );
+        const e = d.estimate || {};
+        const walk1 = e.start_walk_minutes || 0;
+        const walk2 = e.end_walk_minutes || 0;
+        const wait =
+            e.bikun_waiting_minutes ?? (trip ? trip.estimate.waiting_minutes : 5);
+        const ride =
+            e.bikun_travel_minutes ??
+            (trip
+                ? trip.estimate.travel_minutes
+                : Math.max(0, (e.bikun_minutes || 0) - wait));
+        const total = e.total_minutes || 0;
+        const dist = e.bikun_distance_m ?? (trip ? trip.estimate.distance_m : null);
+        const stopNames = trip ? trip.stops.map((s) => s.name) : [];
+        const fasterWalk =
+            d.walking_minutes && d.walking_minutes + 1 < total;
+        const walkNote = fasterWalk
+            ? ` Jalan kaki langsung sekitar ${fmtMin(d.walking_minutes)} menit, lebih cepat dari Bikun.`
+            : "";
 
         view(`<div class="rounded-xl border border-forest/20 bg-mist p-4">
-      <p class="text-sm font-semibold">Jalan kaki + Bikun</p>
-      <div class="mt-2 flex items-end gap-2"><span class="text-5xl font-semibold leading-none">${fmtMin(e.total_minutes)}</span><span class="pb-1 text-sm text-gray-600">menit total</span></div>
-      <ol class="mt-4 space-y-2">
-        ${seg({ color: ORANGE, dashed: true, title: `1. Jalan kaki ke halte ${d.start_stop}`, rows: [["Dari", d.start], ...x.w1] })}
-        ${seg({ color: GREEN, title: `2. Naik Bikun jalur ${d.line}`, rows: bikunRows, list: trip ? trip.stops.map((s) => s.name) : null })}
-        ${seg({ color: ORANGE, dashed: true, title: `3. Jalan kaki ke ${d.destination}`, rows: [["Dari halte", d.end_stop], ...x.w2] })}
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold">Jalan kaki + Bikun</p>
+          <p class="truncate text-xs text-gray-500">${esc(d.start)} → ${esc(d.destination)}</p>
+        </div>
+        ${lineBadge(d.line)}
+      </div>
+      <div class="mt-3 flex items-end gap-2">
+        <span class="text-5xl font-semibold leading-none">${fmtMin(total)}</span>
+        <span class="pb-1 text-sm text-gray-600">menit total</span>
+        ${dist ? `<span class="ml-auto border-l border-forest/20 pl-3 text-sm font-medium">${fmtDist(dist)}</span>` : ""}
+      </div>
+      <div class="mt-3 grid grid-cols-4 gap-1 text-center text-xs text-gray-600">
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-sm font-semibold text-forest">${fmtMin(walk1)} mnt</span>jalan</div>
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-sm font-semibold text-forest">${fmtMin(wait)} mnt</span>tunggu</div>
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-sm font-semibold text-forest">${fmtMin(ride)} mnt</span>Bikun</div>
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-sm font-semibold text-forest">${fmtMin(walk2)} mnt</span>jalan</div>
+      </div>
+      <ol class="mt-4 space-y-3">
+        <li class="flex gap-3">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-orange-100 text-xs font-bold text-orange-700">1</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">Jalan kaki ke halte ${esc(d.start_stop)}</p>
+            <p class="text-xs text-gray-500">${fmtMin(walk1)} menit${distLabel(e.start_walk_distance_m)}</p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white" style="background:${LINE_COLORS[d.line] || "#374151"}">2</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="text-sm font-semibold">Naik Bikun</p>
+              ${trip ? `<span class="text-xs text-gray-500">${trip.stops.length} halte</span>` : ""}
+            </div>
+            <dl class="mt-1 space-y-0.5 text-sm">
+              <div class="flex justify-between gap-2"><dt class="text-gray-500">Naik di</dt><dd class="text-right font-medium">${esc(d.start_stop)}</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-gray-500">Turun di</dt><dd class="text-right font-medium">${esc(d.end_stop)}</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-gray-500">Di bus</dt><dd class="text-right font-medium">${fmtMin(ride)} menit</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-gray-500">Menunggu</dt><dd class="text-right font-medium">${fmtMin(wait)} menit</dd></div>
+            </dl>
+            ${
+                stopNames.length > 2
+                    ? `<details class="mt-2 rounded-lg bg-white px-3 py-2"><summary class="cursor-pointer text-xs font-medium text-gray-600">Lihat ${stopNames.length} halte yang dilewati</summary><ol class="mt-2 space-y-0.5 text-xs text-gray-600">${stopItems(stopNames)}</ol></details>`
+                    : ""
+            }
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-orange-100 text-xs font-bold text-orange-700">3</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">Jalan kaki ke ${esc(d.destination)}</p>
+            <p class="text-xs text-gray-500">${fmtMin(walk2)} menit${distLabel(e.end_walk_distance_m)}</p>
+          </div>
+        </li>
       </ol>
-      ${x.other.length ? `<dl class="mt-3 space-y-1 text-sm">${x.other.map(([k, v]) => `<div class="flex justify-between gap-3"><dt class="text-gray-500">${esc(k)}</dt><dd class="font-medium">${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-      <p class="mt-3 text-xs text-gray-500">Garis oranye menunjukkan jalur jalan kaki. Garis hijau mengikuti jalur Bikun satu arah; bus bisa memutar melewati halte lain sebelum sampai tujuan.${esc(walkNote)}</p>
+      ${fasterWalk ? `<button id="useWalking" class="mt-3 w-full rounded-lg border border-forest/20 bg-white px-3 py-2 text-sm font-semibold text-forest hover:bg-gray-50">Jalan kaki lebih cepat (${fmtMin(d.walking_minutes)} menit)</button>` : ""}
+      <p class="mt-3 text-xs text-gray-500">Garis oranye = jalan kaki, garis berwarna = jalur Bikun.${esc(walkNote)}</p>
     </div>`);
+
+        $("useWalking")?.addEventListener("click", () => {
+            st.mode = "walking";
+            applyMode();
+            run();
+        });
+        revealResult();
+    }
+
+    async function bikunUnavailable(from, to) {
+        let walk = null;
+        try {
+            walk = await Api.buildingRoute(from, to, "walking");
+        } catch {
+            /* tetap tampilkan pesan */
+        }
+
+        if (walk?.geometry?.length > 1) {
+            MapView.clear();
+            MapView.line(walk.geometry, ORANGE);
+            MapView.pin(ll(bld(from)), "A", GREEN, walk.start);
+            MapView.pin(ll(bld(to)), "B", ORANGE, walk.destination);
+            MapView.fit();
+        }
+
+        const mins = walk ? fmtMin(walk.time_min) : null;
+        const dist = walk ? fmtDist(walk.dist_m) : null;
+        view(`<div class="rounded-xl border border-forest/20 bg-white p-4">
+      <p class="text-sm font-semibold">Bikun tidak lebih cepat untuk rute ini</p>
+      <p class="mt-2 text-sm text-gray-600">${
+          mins
+              ? `Rute ini lebih efisien ditempuh jalan kaki: <b>${mins} menit</b> (${dist}).`
+              : "Tidak ada kombinasi Bikun yang efisien untuk pasangan gedung ini."
+      }</p>
+      ${
+          mins
+              ? `<button id="useWalking" class="mt-3 w-full rounded-lg bg-forest px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800">Tampilkan rute jalan kaki</button>`
+              : ""
+      }
+      <p class="mt-3 text-xs text-gray-500">Coba pilih gedung lain, atau gunakan tab Jalan kaki.</p>
+    </div>`);
+
+        $("useWalking")?.addEventListener("click", () => {
+            st.mode = "walking";
+            applyMode();
+            run();
+        });
+        revealResult();
+    }
+
+    async function runTrip() {
+        st.hasSearched = true;
+        const s1 = stopById($("stopFrom").value);
+        const s2 = stopById($("stopTo").value);
+
+        if (!s1 || !s2) return msg("Pilih halte asal dan tujuan.");
+        if (s1.id === s2.id)
+            return msg("Halte asal dan tujuan sama. Pilih halte yang berbeda.");
+        if (s1.line !== s2.line)
+            return msg("Pilih halte pada jalur yang sama (Biru atau Merah).");
+
+        const trip = await Api.bikunTrip(s1.id, s2.id);
+        const geometry =
+            trip.geometry?.length > 1
+                ? trip.geometry
+                : [
+                      [s1.lat, s1.lng],
+                      [s2.lat, s2.lng],
+                  ];
+
+        const lineColor = LINE_COLORS[trip.line] || GREEN;
+        MapView.clear();
+        MapView.line(geometry, lineColor);
+        MapView.pin([s1.lat, s1.lng], "A", lineColor, `Naik: ${s1.name}`);
+        MapView.pin([s2.lat, s2.lng], "B", lineColor, `Turun: ${s2.name}`);
+        trip.stops
+            .slice(1, -1)
+            .map((s) => stopById(s.id))
+            .filter(Boolean)
+            .forEach((s) =>
+                MapView.pin([s.lat, s.lng], "", lineColor, s.name, true),
+            );
+        MapView.fit();
+
+        const e = trip.estimate;
+        view(`<div class="rounded-xl border border-forest/20 bg-mist p-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold">Bikun halte ke halte</p>
+          <p class="truncate text-xs text-gray-500">${esc(s1.name)} → ${esc(s2.name)}</p>
+        </div>
+        ${lineBadge(trip.line)}
+      </div>
+      <div class="mt-3 flex items-end gap-2">
+        <span class="text-5xl font-semibold leading-none">${fmtMin(e.total_minutes)}</span>
+        <span class="pb-1 text-sm text-gray-600">menit total</span>
+        <span class="ml-auto border-l border-forest/20 pl-3 text-sm font-medium">${fmtDist(e.distance_m)}</span>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-1 text-center text-xs text-gray-600">
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-base font-semibold text-forest">${fmtMin(e.travel_minutes)} mnt</span>di bus</div>
+        <div class="rounded-lg bg-white px-1 py-2"><span class="block text-base font-semibold text-forest">${fmtMin(e.waiting_minutes)} mnt</span>menunggu</div>
+      </div>
+      <dl class="mt-3 space-y-1 text-sm">
+        <div class="flex justify-between gap-2"><dt class="text-gray-500">Naik di</dt><dd class="text-right font-medium">${esc(s1.name)}</dd></div>
+        <div class="flex justify-between gap-2"><dt class="text-gray-500">Turun di</dt><dd class="text-right font-medium">${esc(s2.name)}</dd></div>
+        <div class="flex justify-between gap-2"><dt class="text-gray-500">Jumlah halte</dt><dd class="text-right font-medium">${trip.stops.length} halte</dd></div>
+      </dl>
+      <details class="mt-3 rounded-lg bg-white px-3 py-2">
+        <summary class="cursor-pointer text-xs font-semibold text-gray-700">Lihat urutan ${trip.stops.length} halte</summary>
+        <ol class="mt-2 space-y-0.5 text-xs text-gray-600">${stopItems(trip.stops.map((s) => s.name))}</ol>
+      </details>
+      <p class="mt-3 text-xs text-gray-500">Bikun berjalan satu arah, jadi rute bisa memutar melewati halte lain. Estimasi memakai kecepatan 20 km/jam dan waktu tunggu 5 menit.</p>
+    </div>`);
+
+        revealResult();
     }
 
     async function run() {
@@ -493,8 +734,12 @@
         loading();
         $("go").disabled = true;
         try {
-            if (st.mode === "bikun") await runMulti();
-            else await runBuilding();
+            if (st.mode === "bikun") {
+                if (st.sub === "trip") await runTrip();
+                else await runMulti();
+            } else {
+                await runBuilding();
+            }
         } catch (e) {
             msg(e.message, e.status === 404 ? "text-gray-600" : "text-red-700");
         } finally {

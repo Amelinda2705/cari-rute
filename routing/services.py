@@ -648,8 +648,16 @@ def calculate_multimodal_time(candidate):
 
     return {
         "start_walk_minutes": start_walk_time,
+        "start_walk_distance_m": round(
+            candidate["start_walk_distance"], 2
+        ),
         "bikun_minutes": bikun_time["total_minutes"],
+        "bikun_travel_minutes": bikun_time["travel_minutes"],
+        "bikun_waiting_minutes": bikun_time["waiting_minutes"],
         "end_walk_minutes": end_walk_time,
+        "end_walk_distance_m": round(
+            candidate["end_walk_distance"], 2
+        ),
         "total_minutes": round(total_time, 2),
         "bikun_distance_m": bikun_time["distance_m"],
         "walk_distance_m": round(candidate["walk_distance"], 2),
