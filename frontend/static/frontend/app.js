@@ -31,8 +31,9 @@
             : Math.round(m) + " m";
     const fmtMin = (m) => Math.max(1, Math.round(m));
     const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+    const lineNames = { Biru: "Blue Line", Merah: "Red Line" };
     const lineBadge = (line) =>
-        `<span class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background:${LINE_COLORS[line] || "#374151"}">Bikun ${esc(line)}</span>`;
+        `<span class="mt-2 inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background:${LINE_COLORS[line] || "#374151"}">${esc(lineNames[line] || line)}</span>`;
 
     /* ---------- result states ---------- */
     const view = (html) => {
