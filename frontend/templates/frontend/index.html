@@ -56,7 +56,7 @@
                         <circle cx="12" cy="10" r="2.5" />
                     </svg>
                 </span>
-                <span class="text-2xl font-bold tracking-tight">cari rute</span>
+                <span class="text-2xl font-bold tracking-tight">Cari Rute</span>
             </a>
             <span class="border-b-2 border-brand pb-1 pt-2 text-sm font-semibold text-forest">Jelajahi</span>
             <span class="ml-auto hidden text-sm text-gray-500 sm:block"
@@ -76,42 +76,6 @@
                     <p class="text-sm text-gray-500">
                         Temukan jalanmu di sekitar kampus UI.
                     </p>
-                </div>
-
-                <div
-                    id="modes"
-                    class="grid grid-cols-4 gap-1 rounded-xl bg-gray-100 p-1 text-sm"
-                >
-                    <button
-                        data-mode="walking"
-                        class="mode rounded-lg px-1 py-2"
-                    >
-                        Jalan kaki
-                    </button>
-                    <button data-mode="motor" class="mode rounded-lg px-1 py-2">
-                        Motor
-                    </button>
-                    <button data-mode="car" class="mode rounded-lg px-1 py-2">
-                        Mobil
-                    </button>
-                    <button data-mode="bikun" class="mode rounded-lg px-1 py-2">
-                        Bikun
-                    </button>
-                </div>
-
-                <div id="bikunSub" class="hidden grid-cols-2 gap-1 text-sm">
-                    <button
-                        data-sub="trip"
-                        class="sub rounded-lg border px-2 py-1.5"
-                    >
-                        Halte ke halte
-                    </button>
-                    <button
-                        data-sub="multi"
-                        class="sub rounded-lg border px-2 py-1.5"
-                    >
-                        Jalan + Bikun
-                    </button>
                 </div>
 
                 <div class="rounded-xl border border-gray-200 p-3">
@@ -197,6 +161,33 @@
             </aside>
 
             <section id="result" aria-live="polite" class="order-3 px-5 pb-5 pt-4 md:order-2 md:p-0"></section>
+
+            <div
+                id="modes"
+                class="order-4 grid grid-cols-4 gap-1 rounded-xl bg-gray-100 p-1 text-sm"
+            >
+                <button data-mode="walking" class="mode rounded-lg px-1 py-2">
+                    Jalan kaki
+                </button>
+                <button data-mode="motor" class="mode rounded-lg px-1 py-2">
+                    Motor
+                </button>
+                <button data-mode="car" class="mode rounded-lg px-1 py-2">
+                    Mobil
+                </button>
+                <button data-mode="bikun" class="mode rounded-lg px-1 py-2">
+                    Bikun
+                </button>
+            </div>
+
+            <div id="bikunSub" class="order-4 hidden grid-cols-2 gap-1 text-sm">
+                <button data-sub="trip" class="sub rounded-lg border px-2 py-1.5">
+                    Halte ke halte
+                </button>
+                <button data-sub="multi" class="sub rounded-lg border px-2 py-1.5">
+                    Jalan + Bikun
+                </button>
+            </div>
 
             <section
                 class="relative order-2 flex-1 min-h-0 md:order-2 md:h-auto md:min-h-0 md:flex-1"
